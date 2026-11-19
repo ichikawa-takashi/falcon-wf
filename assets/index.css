@@ -453,3 +453,26 @@ body {
 @media (max-width: 599px) {
   .post_content { font-size: 15px; }
 }
+
+/* ワイヤーフレーム目次：ページ行の右にヒアリング項目へのリンク */
+.wf-row { display: flex; align-items: stretch; border-bottom: 1px solid var(--color_border); }
+.wf-row .p-postList__link { flex: 1 1 auto; border-bottom: none; }
+.wf-row__hs {
+  flex: 0 0 168px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px dashed var(--color_border);
+  padding-left: 1em;
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 0.25s;
+}
+.wf-row__hs:hover { background-color: var(--swl-color_hov_gray); }
+.wf-row__hs strong { font-size: 18px; }
+.wf-row__hs small { font-size: 11px; color: #c0392b; }
+.wf-row__hs.-none { color: #999; }
+@media (max-width: 599px) {
+  .wf-row__hs { flex-basis: 120px; padding-left: 0.75em; }
+}
