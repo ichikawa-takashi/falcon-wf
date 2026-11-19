@@ -1,0 +1,71 @@
+/* ヒアリングシート（assets/index.css の変数・部品を使う） */
+
+.hs-intro { margin-top: 2em; }
+.hs-steps { counter-reset: hs-step; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.hs-steps li { counter-increment: hs-step; background: #fff; box-shadow: var(--swl-box_shadow); padding-top: 16px; padding-left: 16px; padding-right: 16px; padding-bottom: 16px; font-size: 14px; }
+.hs-steps li::before { content: "STEP " counter(hs-step); display: block; color: var(--color_main); font-weight: 700; font-size: 12px; letter-spacing: .1em; }
+
+.hs-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; }
+
+/* 進み具合 */
+.hs-progress { position: sticky; top: 0; z-index: 50; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+.hs-progress__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 10px; padding-bottom: 10px; font-size: 14px; }
+.hs-progress__bar { flex: 1 1 200px; height: 8px; background: var(--color_gray); border-radius: 4px; overflow: hidden; }
+.hs-progress__bar span { display: block; height: 100%; width: 0; background: var(--color_main); transition: width .2s; }
+
+/* セクション見出し内の目次 */
+.hs-toc { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
+
+/* 質問カード */
+.hs-q { background: #fff; box-shadow: var(--swl-box_shadow); border-left: 4px solid var(--color_main); padding-top: 24px; padding-left: 24px; padding-right: 24px; padding-bottom: 24px; }
+.hs-q + .hs-q { margin-top: 20px; }
+.hs-q__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.hs-q__no { font-weight: 700; color: var(--color_main); }
+.hs-q__title { font-weight: 700; font-size: 17px; flex: 1 1 300px; }
+.hs-badge { font-size: 11px; padding-left: 8px; padding-right: 8px; border-radius: 2px; white-space: nowrap; }
+.hs-badge.-req { background: #c0392b; color: #fff; }
+.hs-badge.-opt { background: #888; color: #fff; }
+.hs-q__where { margin-top: 6px; font-size: 12px; color: #666; }
+.hs-q__where::before { content: "使う場所："; font-weight: 700; }
+.hs-q__desc { margin-top: 10px; font-size: 14px; }
+.hs-q__now { margin-top: 10px; font-size: 14px; background: var(--color_main_thin); padding-top: 8px; padding-left: 12px; padding-right: 12px; padding-bottom: 8px; }
+.hs-q__now::before { content: "現在の内容："; font-weight: 700; }
+.hs-q__body { margin-top: 14px; }
+.hs-q__hint { margin-top: 10px; font-size: 13px; color: #666; }
+.hs-q__hint::before { content: "※ "; }
+
+.hs-opts { display: flex; flex-direction: column; gap: 8px; }
+.hs-opts label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-size: 15px; }
+.hs-opts input { margin-top: .35em; flex: none; }
+
+.hs-field { display: grid; grid-template-columns: 220px 1fr; gap: 6px 16px; align-items: start; }
+.hs-field + .hs-field { margin-top: 10px; }
+.hs-field > span { font-size: 14px; font-weight: 700; padding-top: 8px; }
+.hs-input { width: 100%; min-height: 40px; border: 1px solid #bbb; border-radius: 3px; padding-left: 10px; padding-right: 10px; font: inherit; font-size: 15px; background: #fff; }
+textarea.hs-input { min-height: 96px; padding-top: 8px; line-height: 1.6; }
+.hs-other { margin-top: 8px; }
+.hs-set { border: 1px dashed var(--color_border--table); padding-top: 12px; padding-left: 16px; padding-right: 16px; padding-bottom: 16px; }
+.hs-set + .hs-set { margin-top: 12px; }
+.hs-set__ttl { font-weight: 700; font-size: 14px; color: var(--color_main); }
+.hs-set .hs-field:first-of-type { margin-top: 8px; }
+
+/* 操作ボタン */
+.hs-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.hs-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding-left: 28px; padding-right: 28px; border-radius: 4px; border: 1px solid var(--color_main); background: #fff; color: var(--color_main); font: inherit; font-weight: 700; cursor: pointer; }
+.hs-btn.-main { background: var(--color_main); color: #fff; }
+.hs-btn:hover { opacity: .85; }
+.hs-saved { font-size: 12px; color: #666; }
+
+@media (max-width: 599px) {
+  .hs-q { padding-left: 16px; padding-right: 16px; }
+  .hs-field { grid-template-columns: 1fr; }
+  .hs-field > span { padding-top: 0; }
+}
+
+@media print {
+  .l-header, .hs-progress, .hs-actions, .hs-noprint, .l-footer { display: none !important; }
+  body { background: #fff; font-size: 12px; }
+  .hs-q { box-shadow: none; border: 1px solid #999; border-left: 4px solid #333; break-inside: avoid; }
+  .swell-block-fullWide { padding-top: 16px; padding-bottom: 16px; background: #fff !important; }
+  .hs-input { border-color: #999; }
+}
