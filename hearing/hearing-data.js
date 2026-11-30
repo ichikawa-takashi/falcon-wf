@@ -306,12 +306,13 @@ var WF_PAGES = {
   '02': { name: '物件一覧', file: '02_property-list.html' },
   '03': { name: '物件詳細', file: '03_property-detail.html' },
   '04': { name: '売却・買取', file: '04_sell-purchase.html' },
-  '05': { name: '空き家・相続のご相談', file: '05_vacant-house-inheritance.html' },
+  '05': { name: '空き家・相続・権利関係のご相談', file: '05_vacant-house-inheritance.html' },
   '06': { name: '購入ガイド', file: '06_buying-guide.html' },
-  '07': { name: '実績・お客様の声', file: '07_results-voice.html' },
+  '07': { name: '実績・解決事例', file: '07_results-voice.html' },
   '08': { name: '会社案内', file: '08_company.html' },
   '09': { name: 'お知らせ・コラム', file: '09_news-column.html' },
-  '10': { name: 'お問い合わせ', file: '10_contact.html' }
+  '10': { name: 'お問い合わせ', file: '10_contact.html' },
+  '11': { name: 'プライバシーポリシー', file: '11_privacy.html' }
 };
 var WF_PARTS = {
   '01': 'トップ（ヘッダー）', '01#mv': 'トップ（メインビジュアル）', '01#reason': 'トップ（選ばれる理由）',
