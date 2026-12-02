@@ -9,7 +9,7 @@ var STORE = 'kasugai-hearing-' + PLAN;
 var form = document.getElementById('hs-form');
 
 /* ワイヤーフレームはA案のみ。?page=08 のときは、そのページに関係する質問だけを表示する */
-var WF_DIR = '../wireframes/';
+var WF_DIR = '../wireframes-11p/';
 var PAGE = PLAN === 'A' ? (/[?&]page=(\d\d)/.exec(location.search) || [])[1] : null;
 if (PAGE && !WF_PAGES[PAGE]) PAGE = null;
 
