@@ -1,7 +1,7 @@
 # クライアント確認事項（LINE送付用）
 
 最終更新：2026-12-02
-ステータス：**文面作成済み・未送付**（8ページ版のURLに更新済み）（送ったら「送付状況」を更新する）
+ステータス：**文面作成済み・未送付**（送ったら「送付状況」を更新する）
 
 ## 送付状況
 
@@ -38,7 +38,7 @@
 お世話になっております。
 ヒアリングシートへのご回答ありがとうございました。
 いただいた内容をもとに、ホームページの構成と文章をまとめました。
-ご回答いただいた内容は載せたまま、関連するページをまとめて、全8ページの構成にしています。
+お客様が迷わず目的の情報にたどり着けるよう、いただいた内容に合わせてページの構成を整理しています。
 デザインに入る前に、下記のページの内容をご確認いただけますでしょうか。
 ※色や見た目は仮のものです。文章と、載せる内容の順番をご確認ください。
 ※［ ］で囲んだ部分は、後日いただく情報が入る場所です。
@@ -46,7 +46,7 @@
 ■ご確認いただきたいページ
 ・トップページ
 https://ichikawa-takashi.github.io/falcon-wf/wireframes/01_top.html
-・売却・買取（空き家・相続・権利関係のご相談、解決事例もこのページにまとめています）
+・売却・買取（空き家・相続・権利関係のご相談、解決事例を含む）
 https://ichikawa-takashi.github.io/falcon-wf/wireframes/04_sell-purchase.html
 ・会社案内
 https://ichikawa-takashi.github.io/falcon-wf/wireframes/05_company.html
@@ -63,6 +63,8 @@ https://ichikawa-takashi.github.io/falcon-wf/wireframes/02_property-list.html
 https://ichikawa-takashi.github.io/falcon-wf/wireframes/03_property-detail.html
 ・お知らせ・実績（記事のカテゴリ分け。取引実績もここに記事として載せます）
 https://ichikawa-takashi.github.io/falcon-wf/wireframes/06_news.html
+・お知らせ・実績の記事ページ（記事に表示する項目）
+https://ichikawa-takashi.github.io/falcon-wf/wireframes/06_news-detail.html
 
 ■特にご確認いただきたい点
 【1】代表者のお名前と役職（会社案内）
@@ -110,7 +112,6 @@ https://ichikawa-takashi.github.io/falcon-wf/wireframes/06_news.html
 ・保有資格
 ・住宅ローン無料審査のご案内
 ・提携している専門家のお名前
-・購入ガイドの詳しい説明（金利タイプの比較、返済例の表、住宅ローンの必要書類、契約から決済までの表）
 掲載をご希望のものがあれば、内容とあわせてお知らせください。
 
 【9】後日いただきたい情報

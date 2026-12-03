@@ -9,13 +9,13 @@ var STORE = 'kasugai-hearing-' + PLAN;
 var form = document.getElementById('hs-form');
 
 /* ワイヤーフレームはA案のみ。?page=08 のときは、そのページに関係する質問だけを表示する */
-var WF_DIR = '../wireframes-11p/';
+var WF_DIR = '../wireframes/';
 var PAGE = PLAN === 'A' ? (/[?&]page=(\d\d)/.exec(location.search) || [])[1] : null;
 if (PAGE && !WF_PAGES[PAGE]) PAGE = null;
 
 function inPlan(item) { return !item.plans || item.plans.indexOf(PLAN) !== -1; }
 function onPage(q) { return !PAGE || (q.wf || []).some(function (w) { return w.slice(0, 2) === PAGE; }); }
-function wfHref(w) { return WF_DIR + WF_PAGES[w.slice(0, 2)].file + w.slice(2); }
+function wfHref(w) { var f = WF_PAGES[w.slice(0, 2)].file; return WF_DIR + f + (f.indexOf('#') === -1 ? w.slice(2) : ''); }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function optText(o) { return typeof o === 'string' ? o : o.t; }
 

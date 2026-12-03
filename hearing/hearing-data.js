@@ -68,7 +68,7 @@ var SECTIONS = [
         ] },
       { id: 'line', plans: AB, req: [], type: 'text',
         q: 'LINE公式アカウントがあれば、URLを教えてください。',
-        where: { A: 'トップ、お問い合わせ、お知らせ・コラム', B: 'トップ、お問い合わせ' },
+        where: { A: 'トップ、お問い合わせ、お知らせ・実績', B: 'トップ、お問い合わせ' },
         wf: ['01#contact', '10', '09'],
         ph: '例：https://lin.ee/xxxxxxx',
         hint: 'ない場合は空欄で構いません（LINEの案内を外します）。' }
@@ -235,7 +235,7 @@ var SECTIONS = [
     ]
   },
   {
-    id: 'buy', title: '購入ガイドのページ', en: 'BUY',
+    id: 'buy', title: '購入ガイド', en: 'BUY',
     plans: AB,
     questions: [
       { id: 'shohiyo', plans: AB, req: [], type: 'text',
@@ -306,13 +306,13 @@ var WF_PAGES = {
   '02': { name: '物件一覧', file: '02_property-list.html' },
   '03': { name: '物件詳細', file: '03_property-detail.html' },
   '04': { name: '売却・買取', file: '04_sell-purchase.html' },
-  '05': { name: '空き家・相続・権利関係のご相談', file: '05_vacant-house-inheritance.html' },
-  '06': { name: '購入ガイド', file: '06_buying-guide.html' },
-  '07': { name: '実績・解決事例', file: '07_results-voice.html' },
-  '08': { name: '会社案内', file: '08_company.html' },
-  '09': { name: 'お知らせ・コラム', file: '09_news-column.html' },
-  '10': { name: 'お問い合わせ', file: '10_contact.html' },
-  '11': { name: 'プライバシーポリシー', file: '11_privacy.html' }
+  '05': { name: '空き家・相続・権利関係のご相談', file: '04_sell-purchase.html#vacant' },
+  '06': { name: '購入ガイド', file: '02_property-list.html#guide' },
+  '07': { name: '取引実績', file: '06_news.html' },
+  '08': { name: '会社案内', file: '05_company.html' },
+  '09': { name: 'お知らせ・実績', file: '06_news.html' },
+  '10': { name: 'お問い合わせ', file: '07_contact.html' },
+  '11': { name: 'プライバシーポリシー', file: '08_privacy.html' }
 };
 var WF_PARTS = {
   '01': 'トップ（ヘッダー）', '01#mv': 'トップ（メインビジュアル）', '01#speed': 'トップ（当社の強み・スピード）',
@@ -325,7 +325,7 @@ var WF_PARTS = {
   '07#count': '実績・お客様の声（実績の数字）', '07#results': '実績・お客様の声（取引実績）', '07#voice': '実績・お客様の声（お客様の声）',
   '08#reason': '会社案内（選ばれる理由）', '08#message': '会社案内（代表あいさつ）', '08#staff': '会社案内（スタッフ紹介）',
   '08#profile': '会社案内（会社概要）', '08#access': '会社案内（アクセス）', '08#recruit': '会社案内（採用情報）',
-  '09': 'お知らせ・コラム', '10': 'お問い合わせ'
+  '09': 'お知らせ・実績', '10': 'お問い合わせ'
 };
 
 /* 指定した案で、ワイヤーフレームのページ（'08' など）に関係する質問の一覧 */
