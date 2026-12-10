@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共通パーツ集（ワイヤーフレーム）｜ファルコン不動産</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== ワイヤーフレームと同じ基本スタイル ===== */
+body{margin:0;font-family:'Noto Sans JP',sans-serif;color:#222;background:#fff;line-height:1.7}
+a{color:#1f4e8c}a:hover{color:#163a69}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.sec{padding:72px 0}
+.alt{background:#f4f4f4}
+.ph{background:#e4e4e4;border:1px solid #c8c8c8;display:flex;align-items:center;justify-content:center;color:#555;font-size:13px;box-sizing:border-box;text-align:center}
+.eyebrow{font-size:12px;letter-spacing:.15em;color:#5a5a5a;margin:0;font-weight:700}
+.h2{font-size:28px;margin:4px 0 24px;line-height:1.4}
+.h3{font-size:22px;margin:0 0 16px;padding-left:12px;border-left:4px solid #1f4e8c;line-height:1.4}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:4px;font-weight:700;text-decoration:none;font-size:14px;box-sizing:border-box;font-family:inherit;cursor:pointer}
+.btn-p{background:#1f4e8c;color:#fff;border:1px solid #1f4e8c}.btn-p:hover{background:#163a69;color:#fff}
+.btn-o{border:1px solid #1f4e8c;color:#1f4e8c;background:#fff}
+.gnav a{color:#222;text-decoration:none;font-size:14px;display:inline-block;padding:12px 0}
+.gnav a.cur{color:#1f4e8c;font-weight:700;box-shadow:inset 0 -3px 0 #1f4e8c}
+.tag{font-size:11px;border:1px solid #888;padding:0 6px;border-radius:2px;color:#333;display:inline-block}
+.foot a{color:#e8e8e8;text-decoration:none;font-size:13px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.tbl th,.tbl td{border:1px solid #d0d0d0;padding:14px;text-align:left;vertical-align:top}
+.tbl thead th{background:#e9eef5;text-align:center;font-size:16px}
+.tbl tbody th{background:#f4f4f4;width:18%}
+.card{border:1px solid #d0d0d0;background:#fff;border-radius:4px;overflow:hidden}
+.memo{background:#fff8d6;border:1px dashed #c9a800;padding:12px 16px;font-size:13px;color:#5c4a00}
+.side a{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e0e0e0;color:#222;text-decoration:none;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px 24px;padding:20px 0;border-bottom:1px solid #e0e0e0;align-items:flex-start}
+.lbl{flex:0 0 220px;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center;padding-top:8px}
+.req{background:#b3261e;color:#fff;font-size:11px;padding:0 6px;border-radius:2px;font-weight:700}
+.opt{background:#6b6b6b;color:#fff;font-size:11px;padding:0 6px;border-radius:2px;font-weight:700}
+.fld{flex:1 1 360px;display:flex;flex-direction:column;gap:8px}
+.inp{min-height:48px;padding:0 12px;border:1px solid #9a9a9a;border-radius:4px;font-size:15px;box-sizing:border-box;width:100%;font-family:inherit;background:#fff}
+.radio{display:flex;align-items:center;gap:8px;font-size:15px;min-height:40px}
+
+/* ===== パーツ集のための枠 ===== */
+.kit-head{background:#2b2b2b;color:#fff;padding:40px 0 32px}
+.kit-head h1{margin:0;font-size:30px;line-height:1.4}
+.kit-head p{margin:8px 0 0;font-size:14px;color:#dcdcdc}
+.kit-intro{padding:40px 0 0}
+.kit-intro ul{margin:8px 0 0;padding-left:20px;font-size:14px}
+.toc{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.toc div{border:1px solid #d0d0d0;border-radius:4px;padding:16px 20px;font-size:13px}
+.toc strong{display:block;font-size:15px;margin-bottom:4px}
+.toc a{display:block;text-decoration:none;padding:2px 0}
+.grp{padding:80px 0 0}
+.grp-h{margin:0;font-size:26px;padding:12px 0 0;border-top:4px solid #222}
+.grp-h small{font-size:13px;color:#555;font-weight:400;margin-left:12px}
+.part{margin-top:56px}
+.part-h{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.pid{font:700 12px/1.6 ui-monospace,Menlo,monospace;background:#222;color:#fff;padding:2px 8px;border-radius:2px}
+.pname{font-size:20px;font-weight:700;margin:0}
+.use{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#555}
+.use a{font-size:12px;border:1px solid #b9c8dd;background:#eef3f9;border-radius:999px;padding:0 10px;text-decoration:none}
+.ask{margin-top:12px;background:#fff8d6;border:1px dashed #c9a800;padding:12px 16px;font-size:13px;color:#5c4a00}
+.ask>strong{display:block;margin-bottom:2px}
+.ask ul{margin:0;padding-left:18px}
+.stage{margin-top:16px;border:1px solid #d0d0d0;border-radius:4px;padding:32px;background:#fff;overflow:auto}
+.stage.gray{background:#f4f4f4}
+.stage.flush{padding:0}
+.var{margin:32px 0 12px;font-size:13px;font-weight:700;color:#555}
+.var:first-child{margin-top:0}
+.sp{width:375px;max-width:100%;border:8px solid #333;border-radius:24px;overflow:hidden;background:#fff;box-sizing:border-box}
+.sw{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.sw span:first-child{height:72px;border-radius:4px;border:1px solid #d0d0d0}
+.totop{position:fixed;right:16px;bottom:16px;background:#222;color:#fff;font-size:12px;padding:8px 14px;border-radius:999px;text-decoration:none;z-index:10}
+.totop:hover{color:#fff}
+.map th{white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="kit-head" id="top">
+  <div class="wrap">
+    <p style="margin:0 0 4px;font-size:12px;letter-spacing:.15em;color:#bdbdbd;font-weight:700">PARTS LIBRARY</p>
+    <h1>ファルコン不動産　共通パーツ集（ワイヤーフレーム）</h1>
+    <p>サイト全体で使い回すパーツの一覧です。下層ページは、このパーツを組み合わせて制作します。</p>
+  </div>
+</header>
+
+<section class="kit-intro">
+  <div class="wrap">
+    <h2 style="margin:0;font-size:20px">このページの見方</h2>
+    <ul>
+      <li>パーツごとに、<strong>番号</strong>（例：C-11）・<strong>使うページ</strong>（押すとワイヤーフレームの該当箇所が開きます）・<strong>デザインしてほしいこと</strong>（黄色の枠）・<strong>見本</strong>を載せています。</li>
+      <li>見本の文章は、ワイヤーフレームと同じ文章です（記事本文・確認画面などの一部は仮の文章）。文字の量や行数の目安にしてください。<code>[ ]</code>（角かっこ）は、公開時や物件の登録時に入る内容です。</li>
+      <li>グレーの枠（<span class="ph" style="display:inline-flex;padding:0 8px;height:20px;font-size:11px">写真</span>）は写真・イラストが入る場所です。</li>
+      <li>色・文字の大きさ・角の丸みなどは仮のものです。デザインで自由に決めてください。</li>
+    </ul>
+    <div class="ask" style="margin-top:20px">
+      <strong>全体のお願い</strong>
+      <ul>
+        <li>すべてのパーツについて、<strong>PC（幅1440px）とスマートフォン（幅375px）</strong>の両方をデザインしてください。</li>
+        <li>Figmaで、パーツを<strong>コンポーネント</strong>として作成し、色と文字は<strong>スタイル（またはバリアブル）</strong>に登録してください。余白は8の倍数など、決まったルールでそろえてください。</li>
+        <li>マウスを乗せたとき・押したとき・開いたとき・エラーのときなど、<strong>状態の違い</strong>もご用意ください（各パーツの黄色の枠に記載）。</li>
+        <li>ここにないパーツが必要だと思われる場合は、追加してください。</li>
+      </ul>
+    </div>
+
+    <nav class="toc" aria-label="目次">
+      <div><strong>A. 基礎</strong><a href="#A-01">A-01 色</a><a href="#A-02">A-02 文字</a><a href="#A-03">A-03 幅・余白</a><a href="#A-04">A-04 ボタン・リンク</a><a href="#A-05">A-05 タグ・ラベル</a><a href="#A-06">A-06 アイコン</a></div>
+      <div><strong>B. ページの枠</strong><a href="#B-01">B-01 ヘッダー（PC）</a><a href="#B-02">B-02 ヘッダー・メニュー（スマホ）</a><a href="#B-03">B-03 画面下の固定ボタン（スマホ）</a><a href="#B-04">B-04 フッター</a><a href="#B-05">B-05 ページタイトル・パンくず</a><a href="#B-06">B-06 ページ内メニュー</a><a href="#B-07">B-07 セクション見出し</a><a href="#B-08">B-08 セクションの背景</a></div>
+      <div><strong>C. 内容のパーツ</strong><a href="#C-01">C-01 お悩みリスト</a><a href="#C-02">C-02 お悩みカード（イラスト付き）</a><a href="#C-03">C-03 特長カード</a><a href="#C-04">C-04 画像付きカード</a><a href="#C-05">C-05 箇条書きボックス</a><a href="#C-06">C-06 強調ボックス・補足ボックス</a><a href="#C-07">C-07 写真＋文章</a><a href="#C-08">C-08 あいさつ</a><a href="#C-09">C-09 数字</a><a href="#C-10">C-10 吹き出し・タグ並び</a><a href="#C-11">C-11 比較表</a><a href="#C-12">C-12 データの表</a><a href="#C-13">C-13 料金表</a><a href="#C-14">C-14 流れ（ステップ）</a><a href="#C-15">C-15 よくある質問</a><a href="#C-16">C-16 診断</a><a href="#C-17">C-17 解決事例カード</a><a href="#C-18">C-18 施工前・施工後カード</a><a href="#C-19">C-19 問い合わせの帯（CTA）</a><a href="#C-20">C-20 注記</a></div>
+      <div><strong>D. 物件</strong><a href="#D-01">D-01 物件カード</a><a href="#D-02">D-02 種別・絞り込み・並び替え</a><a href="#D-03">D-03 ページ送り</a><a href="#D-04">D-04 物件名・価格</a><a href="#D-05">D-05 写真ギャラリー</a><a href="#D-06">D-06 主要スペック</a><a href="#D-07">D-07 当社売主の物件</a><a href="#D-08">D-08 月々の支払い目安</a><a href="#D-09">D-09 物件の問い合わせボックス</a></div>
+      <div><strong>E. 記事</strong><a href="#E-01">E-01 お知らせ一覧（簡易）</a><a href="#E-02">E-02 記事一覧（写真付き）</a><a href="#E-03">E-03 サイドバー</a><a href="#E-04">E-04 記事本文のスタイル</a><a href="#E-05">E-05 前後の記事</a></div>
+      <div><strong>F. フォーム</strong><a href="#F-01">F-01 連絡先カード</a><a href="#F-02">F-02 入力の手順</a><a href="#F-03">F-03 入力項目</a><a href="#F-04">F-04 種別で切り替わる項目</a><a href="#F-05">F-05 同意・送信</a><a href="#F-06">F-06 確認・送信完了</a></div>
+      <div><strong>G. その他</strong><a href="#G-01">G-01 地図</a><a href="#G-02">G-02 今後追加するパーツ</a><a href="#map">ページとパーツの対応表</a></div>
+    </nav>
+  </div>
+</section>
+
+<main class="wrap">
+
+<!-- ============================================================ A -->
+<section class="grp" id="A">
+  <h2 class="grp-h">A. 基礎<small>色・文字・余白・ボタンなど、すべてのパーツの土台</small></h2>
+
+  <div class="part" id="A-01">
+    <div class="part-h"><span class="pid">A-01</span><h3 class="pname">色</h3></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>メインの色・濃い色（マウスを乗せたとき）・アクセントの色・背景の色・文字の色・線の色を決めてください。下は今のワイヤーの仮の色です。</li>
+      <li>価格と「必須」は目立つ色にしてください（今は赤）。</li>
+      <li>「当社売主」の物件は分かりやすく見せたい、というご要望があります。<strong>アクセントの色</strong>はこの目印にも使います。</li>
+      <li>文字と背景の色の差は、読みやすさの基準（コントラスト比 4.5:1 以上）を満たすようにしてください。</li>
+    </ul></div>
+    <div class="stage">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px">
+        <div class="sw"><span style="background:#1f4e8c"></span><strong>メイン</strong><span>ボタン・リンク・見出しの線</span></div>
+        <div class="sw"><span style="background:#163a69"></span><strong>メイン（濃）</strong><span>マウスを乗せたとき</span></div>
+        <div class="sw"><span style="background:#e9eef5"></span><strong>メイン（淡）</strong><span>表の見出し</span></div>
+        <div class="sw"><span style="background:repeating-linear-gradient(45deg,#fff,#fff 6px,#eee 6px,#eee 12px)"></span><strong>アクセント</strong><span>未定（当社売主・強調）</span></div>
+        <div class="sw"><span style="background:#b3261e"></span><strong>価格・必須</strong><span>価格、必須、お支払い</span></div>
+        <div class="sw"><span style="background:#222"></span><strong>文字</strong><span>本文</span></div>
+        <div class="sw"><span style="background:#555"></span><strong>文字（薄）</strong><span>日付・注記・補足</span></div>
+        <div class="sw"><span style="background:#d0d0d0"></span><strong>線</strong><span>枠・表の線</span></div>
+        <div class="sw"><span style="background:#f4f4f4"></span><strong>背景（グレー）</strong><span>交互のセクション</span></div>
+        <div class="sw"><span style="background:#2b2b2b"></span><strong>フッター</strong><span>フッターの背景</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="A-02">
+    <div class="part-h"><span class="pid">A-02</span><h3 class="pname">文字</h3></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>見出し（H1〜H4）・リード文・本文・小さい文字・注記・価格・電話番号の大きさ、太さ、行間を、PCとスマホそれぞれで決めてください。</li>
+      <li>フォントは今は Noto Sans JP です。見出しだけ別のフォントにするなどもご提案ください（Webフォントで使えるもの）。</li>
+      <li>見出しの上の英字（WORRIES など）も、表示するかどうかを含めてご検討ください。</li>
+    </ul></div>
+    <div class="stage">
+      <table class="tbl">
+        <thead><tr><th style="width:18%">名前</th><th>見本</th><th style="width:22%">今の大きさ（PC）</th></tr></thead>
+        <tbody>
+          <tr><th>H1 ページ名</th><td><span style="font-size:32px;font-weight:700;line-height:1.4">春日井市の不動産売却・買取</span></td><td>32px／太字</td></tr>
+          <tr><th>H2 セクション</th><td><span class="eyebrow">WORRIES</span><br><span style="font-size:28px;font-weight:700;line-height:1.4">こんなお悩みありませんか？</span></td><td>28px／太字（英字 12px）</td></tr>
+          <tr><th>H3 小見出し</th><td><span style="font-size:20px;font-weight:700">相続不動産の売却までの流れ</span></td><td>20〜22px／太字</td></tr>
+          <tr><th>H4 カード見出し</th><td><strong style="font-size:17px">空き家・空き地のお悩み</strong></td><td>17〜18px／太字</td></tr>
+          <tr><th>リード文</th><td><span style="font-size:15px;color:#444">物件の種類や状態による一律の制限は設けず、1件ずつ判断します。</span></td><td>15px</td></tr>
+          <tr><th>本文</th><td><span style="font-size:15px">ファルコン不動産では、物件の状態や土地の活用可能性を踏まえ、買取を検討いたします。</span></td><td>15px／行間 1.7</td></tr>
+          <tr><th>小さい文字</th><td><span style="font-size:13px;color:#555">2026.10.09　JR中央本線 神領駅</span></td><td>13〜14px</td></tr>
+          <tr><th>注記</th><td><span style="font-size:12px;color:#555">※建物の規模・立地・前面道路の幅・アスベストの有無などによって変わります。</span></td><td>12〜13px</td></tr>
+          <tr><th>価格</th><td><span style="font-size:22px;font-weight:700;color:#b3261e">1,630万円</span>　<span style="font-size:40px;font-weight:700;color:#b3261e;line-height:1.1">1,630<span style="font-size:20px">万円</span></span></td><td>一覧 22px／詳細 40px</td></tr>
+          <tr><th>電話番号</th><td><span style="font-size:26px;font-weight:700">0120-686-232</span></td><td>24〜26px／太字</td></tr>
+          <tr><th>数字（実績）</th><td><span style="font-size:36px;font-weight:700;color:#1f4e8c">1990 年</span></td><td>32〜36px／太字</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="part" id="A-03">
+    <div class="part-h"><span class="pid">A-03</span><h3 class="pname">幅・余白</h3></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>コンテンツの最大幅、左右の余白、セクションの上下の余白、カードの間の余白を、PCとスマホで決めてください。</li>
+      <li>余白は数種類に絞ってください（例：8・16・24・40・72px）。こちらで制作するときに、このルールに合わせてページを組み立てます。</li>
+    </ul></div>
+    <div class="stage">
+      <table class="tbl">
+        <thead><tr><th>項目</th><th>今のワイヤー（PC）</th><th>決めてほしいこと</th></tr></thead>
+        <tbody>
+          <tr><th>コンテンツの最大幅</th><td>1200px（左右の余白 24px）</td><td>PC・スマホの左右の余白</td></tr>
+          <tr><th>セクションの上下</th><td>72px</td><td>PC・スマホ</td></tr>
+          <tr><th>見出しと内容の間</th><td>24px</td><td>リード文があるとき・ないとき</td></tr>
+          <tr><th>カードの間</th><td>12〜24px</td><td>大きいカード・小さいカード</td></tr>
+          <tr><th>小見出し（H3）の上</th><td>48px</td><td>同じセクションの中で区切るとき</td></tr>
+          <tr><th>画面幅の切り替え</th><td>なし（自動で折り返し）</td><td>スマホ・タブレット・PCの切り替え幅</td></tr>
+          <tr><th>角の丸み・影</th><td>角 4px／影なし</td><td>カード・ボタン・入力欄</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="part" id="A-04">
+    <div class="part-h"><span class="pid">A-04</span><h3 class="pname">ボタン・リンク</h3></div>
+    <div class="use">使うページ：すべて</div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>塗りのボタン（いちばん押してほしいもの）・枠線のボタン（2番目）・大きいボタン（査定・送信）・小さいボタン（絞り込み）・電話のボタン（スマホでタップして発信）・文字のリンク。</li>
+      <li>状態：ふだん／マウスを乗せたとき／押したとき／選ばれているとき（絞り込み）／押せないとき。</li>
+      <li>矢印やアイコンを付けるかどうかもご提案ください。</li>
+    </ul></div>
+    <div class="stage">
+      <p class="var">大きさと種類</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <a href="#" class="btn btn-p" style="min-height:60px;padding:0 40px;font-size:17px">入力内容を確認する</a>
+        <a href="#" class="btn btn-p" style="min-height:56px;padding:0 32px;font-size:16px">無料で買取査定を依頼する</a>
+        <a href="#" class="btn btn-o" style="min-height:56px;padding:0 24px;font-size:16px">買取について見る</a>
+        <a href="#" class="btn btn-p">無料査定</a>
+        <a href="#" class="btn btn-o">来店予約</a>
+      </div>
+      <p class="var">状態</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <span class="btn btn-p">ふだん</span>
+        <span class="btn btn-p" style="background:#163a69">マウスを乗せたとき</span>
+        <span class="btn btn-o">枠線：ふだん</span>
+        <span class="btn btn-o" style="background:#e9eef5">枠線：マウスを乗せたとき</span>
+        <span class="btn" style="background:#e4e4e4;color:#888;border:1px solid #d0d0d0">押せないとき</span>
+      </div>
+      <p class="var">小さいボタン（絞り込み。選ばれているもの／選ばれていないもの）</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="btn btn-p" style="min-height:36px">すべて</span><span class="btn btn-o" style="min-height:36px">新着</span><span class="btn btn-o" style="min-height:36px">値下げ</span><span class="btn btn-o" style="min-height:36px">おすすめ</span><span class="btn btn-o" style="min-height:36px">当社売主</span></div>
+      <p class="var">電話のボタン（スマホ）</p>
+      <a href="#" class="btn btn-o" style="min-height:56px;flex-direction:column;line-height:1.3;padding:8px 24px"><span style="font-size:20px">☎ 0120-686-232</span><span style="font-size:11px;font-weight:400;color:#555">通話無料　9:00〜19:00／火・水定休</span></a>
+      <p class="var">文字のリンク</p>
+      <div style="display:flex;flex-wrap:wrap;gap:24px;font-size:14px"><a href="#" style="font-weight:700">一覧を見る →</a><a href="#">物件をお探しの方はこちら →</a><a href="#">本文中のリンク</a></div>
+    </div>
+  </div>
+
+  <div class="part" id="A-05">
+    <div class="part-h"><span class="pid">A-05</span><h3 class="pname">タグ・ラベル</h3></div>
+    <div class="use">使うページ：
+      <a href="../wireframes/01_top.html#pickup">トップ</a><a href="../wireframes/02_property-list.html">物件一覧</a><a href="../wireframes/03_property-detail.html">物件詳細</a><a href="../wireframes/06_news.html">お知らせ・実績</a><a href="../wireframes/07_contact.html">お問い合わせ</a>
+    </div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>物件の種別、物件の目印（NEW・値下げ・おすすめ・リフォーム済など）、記事のカテゴリ、フォームの必須・任意、流れの「お支払い」。</li>
+      <li><strong>「当社売主」はいちばん目立つ目印</strong>にしてください（先方のご要望）。仲介手数料がかからない物件です。</li>
+      <li>種別やカテゴリで色を分けるかどうかもご提案ください。</li>
+    </ul></div>
+    <div class="stage">
+      <p class="var">物件の種別・目印</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">新築一戸建て</span><span class="tag">中古一戸建て</span><span class="tag">中古マンション</span><span class="tag">土地</span><span class="tag">収益・事業用</span><span class="tag">NEW</span><span class="tag">値下げ</span><span class="tag">おすすめ</span><span class="tag">リフォーム済</span><span class="tag">駐車2台</span></div>
+      <p class="var">当社売主（強調）</p>
+      <span style="display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:2px;border:2px dashed #888;background:#fff">当社売主・仲介手数料不要</span>
+      <p class="var">記事のカテゴリ</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="tag">お知らせ</span><span class="tag">取引実績</span><span class="tag">施工事例</span><span class="tag">不動産コラム</span><span class="tag">買取</span><span class="tag">成約</span></div>
+      <p class="var">フォーム・流れ</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="req">必須</span><span class="opt">任意</span><span style="font-size:13px;font-weight:700;border:1px solid #b3261e;color:#b3261e;padding:2px 10px;border-radius:2px">お支払い：手付金</span><span style="background:#1f4e8c;color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:2px">タイプA</span></div>
+    </div>
+  </div>
+
+  <div class="part" id="A-06">
+    <div class="part-h"><span class="pid">A-06</span><h3 class="pname">アイコン</h3></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>既存のアイコンセット（Material Symbols など、Webで無料で使えるもの）から、雰囲気に合うものを選んでください。オリジナルで描く必要はありません。</li>
+      <li>線の太さ・塗りの有無をそろえてください。</li>
+    </ul></div>
+    <div class="stage">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;font-size:12px;text-align:center">
+        <div><div class="ph" style="height:56px">☎</div>電話</div><div><div class="ph" style="height:56px">✉</div>メール・フォーム</div><div><div class="ph" style="height:56px">→</div>矢印（リンク）</div><div><div class="ph" style="height:56px">✓</div>チェック（お悩み）</div><div><div class="ph" style="height:56px">＋ −</div>開く・閉じる（FAQ）</div><div><div class="ph" style="height:56px">♡</div>お気に入り</div><div><div class="ph" style="height:56px">📍</div>所在地・地図</div><div><div class="ph" style="height:56px">🕘</div>営業時間</div><div><div class="ph" style="height:56px">≡</div>メニュー（スマホ）</div><div><div class="ph" style="height:56px">×</div>閉じる</div><div><div class="ph" style="height:56px">↗</div>外部リンク</div><div><div class="ph" style="height:56px">📅</div>来店予約</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ B -->
+<section class="grp" id="B">
+  <h2 class="grp-h">B. ページの枠<small>すべてのページで共通の部分</small></h2>
+
+  <div class="part" id="B-01">
+    <div class="part-h"><span class="pid">B-01</span><h3 class="pname">ヘッダー（PC）</h3></div>
+    <div class="use">使うページ：すべて</div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>ロゴ・説明（春日井市の不動産売買・買取／解体・リフォーム）・フリーダイヤル・営業時間・「無料査定」「来店予約」・メニュー8項目。</li>
+      <li>今いるページのメニューの見せ方（下線など）。スクロールしたときに上に固定するか、小さくするかもご提案ください。</li>
+      <li>ロゴは [未定]。ロゴの作成をご依頼するかは別途ご相談します。</li>
+    </ul></div>
+    <div class="stage flush">
+      <header style="border-bottom:1px solid #d0d0d0;background:#fff">
+        <div class="wrap" style="padding-top:16px;padding-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+          <a href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#222">
+            <span style="width:52px;height:52px;border:2px dashed #888;display:flex;align-items:center;justify-content:center;font-size:11px;color:#555">LOGO</span>
+            <span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:12px;color:#555">春日井市の不動産売買・買取／解体・リフォーム</span><span style="font-size:20px;font-weight:700">ファルコン不動産</span></span>
+          </a>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+            <div style="display:flex;flex-direction:column;align-items:flex-end;line-height:1.3"><span style="font-size:24px;font-weight:700">0120-686-232</span><span style="font-size:12px;color:#555">営業 9:00〜19:00／定休 火・水曜日</span></div>
+            <a href="#" class="btn btn-p">無料査定</a>
+            <a href="#" class="btn btn-o">来店予約</a>
+          </div>
+        </div>
+        <nav class="gnav wrap" style="display:flex;flex-wrap:wrap;gap:0 28px">
+          <a href="#">物件を探す</a><a href="#" class="cur">売却・買取</a><a href="#">空き家・相続・権利関係</a><a href="#">解体工事</a><a href="#">リフォーム</a><a href="#">会社案内</a><a href="#">お知らせ・実績</a><a href="#">お問い合わせ</a>
+        </nav>
+      </header>
+    </div>
+  </div>
+
+  <div class="part" id="B-02">
+    <div class="part-h"><span class="pid">B-02</span><h3 class="pname">ヘッダー・メニュー（スマホ）</h3></div>
+    <div class="use">使うページ：すべて</div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>閉じているとき・開いたときの2つ。開いたときは、メニュー8項目・電話・「無料査定」「来店予約」を入れてください。</li>
+    </ul></div>
+    <div class="stage gray" style="display:flex;flex-wrap:wrap;gap:32px">
+      <div>
+        <p class="var">閉じているとき</p>
+        <div class="sp">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #d0d0d0">
+            <span style="display:flex;align-items:center;gap:8px"><span style="width:36px;height:36px;border:2px dashed #888;font-size:9px;display:flex;align-items:center;justify-content:center">LOGO</span><strong style="font-size:16px">ファルコン不動産</strong></span>
+            <span style="display:flex;gap:6px"><span class="ph" style="width:40px;height:40px;font-size:16px">☎</span><span class="ph" style="width:40px;height:40px;font-size:18px">≡</span></span>
+          </div>
+          <div class="ph" style="height:200px;border:none">（ページの内容）</div>
+        </div>
+      </div>
+      <div>
+        <p class="var">開いたとき</p>
+        <div class="sp">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #d0d0d0">
+            <strong style="font-size:16px">メニュー</strong><span class="ph" style="width:40px;height:40px;font-size:18px">×</span>
+          </div>
+          <nav style="display:flex;flex-direction:column;padding:0 16px">
+            <a href="#" style="padding:12px 0;border-bottom:1px solid #e0e0e0;text-decoration:none;color:#222">物件を探す</a><a href="#" style="padding:12px 0;border-bottom:1px solid #e0e0e0;text-decoration:none;color:#222">売却・買取</a><a href="#" style="padding:12px 0;border-bottom:1px solid #e0e0e0;text-decoration:none;color:#222">空き家・相続・権利関係</a><a href="#" style="padding:12px 0;border-bottom:1px solid #e0e0e0;text-decoration:none;color:#222">解体工事</a><a href="#" style="padding:12px 0;border-bottom:1px solid #e0e0e0;text-decoration:none;color:#222">リフォーム</a><a href="#" style="padding:12px 0;border-bottom:1px solid #e0e0e0;text-decoration:none;color:#222">会社案内</a><a href="#" style="padding:12px 0;border-bottom:1px solid #e0e0e0;text-decoration:none;color:#222">お知らせ・実績</a><a href="#" style="padding:12px 0;border-bottom:1px solid #e0e0e0;text-decoration:none;color:#222">お問い合わせ</a>
+          </nav>
+          <div style="padding:16px;display:flex;flex-direction:column;gap:8px">
+            <a href="#" class="btn btn-o" style="min-height:52px;font-size:18px">☎ 0120-686-232</a>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><a href="#" class="btn btn-p">無料査定</a><a href="#" class="btn btn-o">来店予約</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="B-03">
+    <div class="part-h"><span class="pid">B-03</span><h3 class="pname">画面下の固定ボタン（スマホ）</h3></div>
+    <div class="use">使うページ：すべて（物件詳細は「見学予約」「電話」に変える）</div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>スクロールしても画面の下に表示しておくボタンです。通常版と物件詳細版の2つ。</li>
+    </ul></div>
+    <div class="stage gray" style="display:flex;flex-wrap:wrap;gap:32px">
+      <div><p class="var">通常</p>
+        <div class="sp"><div class="ph" style="height:120px;border:none">（ページの内容）</div><div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #d0d0d0"><a href="#" style="padding:12px;text-align:center;font-weight:700;text-decoration:none;color:#1f4e8c;background:#fff">☎ 電話する</a><a href="#" style="padding:12px;text-align:center;font-weight:700;text-decoration:none;color:#fff;background:#1f4e8c">無料査定</a></div></div>
+      </div>
+      <div><p class="var">物件詳細</p>
+        <div class="sp"><div class="ph" style="height:120px;border:none">（ページの内容）</div><div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #d0d0d0"><a href="#" style="padding:12px;text-align:center;font-weight:700;text-decoration:none;color:#1f4e8c;background:#fff">☎ 電話する</a><a href="#" style="padding:12px;text-align:center;font-weight:700;text-decoration:none;color:#fff;background:#1f4e8c">見学を予約する</a></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="B-04">
+    <div class="part-h"><span class="pid">B-04</span><h3 class="pname">フッター</h3></div>
+    <div class="use">使うページ：すべて</div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>会社情報（屋号・会社名・住所・電話・営業時間・免許番号）と、12項目のリンク。スマホでの並び方。</li>
+      <li>フッターのすぐ上に、問い合わせの帯（<a href="#C-19">C-19</a>）を置くかどうかもご提案ください。</li>
+    </ul></div>
+    <div class="stage flush">
+      <footer style="background:#2b2b2b;color:#e8e8e8;padding:48px 0 24px">
+        <div class="wrap foot" style="display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between">
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;flex:1 1 320px">
+            <strong style="font-size:18px">ファルコン不動産</strong>
+            <span>株式会社ファルコン</span>
+            <span>〒486-0851 愛知県春日井市篠木町7丁目34番地7</span>
+            <span>TEL 0568-29-5515／FAX 0568-29-5525／フリーダイヤル 0120-686-232</span>
+            <span>営業時間 9:00〜19:00／定休日 火曜日・水曜日</span>
+            <span>宅地建物取引業免許 愛知県知事（4）第20827号</span>
+          </div>
+          <nav style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(6,auto);gap:8px 40px;flex:1 1 360px;align-content:start">
+            <a href="#">トップ</a><a href="#">物件を探す</a><a href="#">購入ガイド</a><a href="#">売却・買取</a><a href="#">空き家・相続・権利関係のご相談</a><a href="#">解決事例</a><a href="#">解体工事</a><a href="#">リフォーム工事</a><a href="#">会社案内</a><a href="#">お知らせ・実績</a><a href="#">お問い合わせ</a><a href="#">プライバシーポリシー</a>
+          </nav>
+        </div>
+        <p class="wrap" style="margin:32px auto 0;font-size:12px;color:#bdbdbd;text-align:center">© ファルコン不動産 All Rights Reserved.</p>
+      </footer>
+    </div>
+  </div>
+
+  <div class="part" id="B-05">
+    <div class="part-h"><span class="pid">B-05</span><h3 class="pname">ページタイトル・パンくずリスト</h3></div>
+    <div class="use">使うページ：
+      <a href="../wireframes/04_sell-purchase.html">売却・買取</a><a href="../wireframes/09_demolition.html">解体工事</a><a href="../wireframes/10_reform.html">リフォーム</a>（画像あり）／
+      <a href="../wireframes/02_property-list.html">物件一覧</a><a href="../wireframes/05_company.html">会社案内</a><a href="../wireframes/06_news.html">お知らせ・実績</a><a href="../wireframes/07_contact.html">お問い合わせ</a><a href="../wireframes/08_privacy.html">プライバシーポリシー</a>（画像なし）
+    </div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>2種類：<strong>画像あり</strong>（サービスのページ。ボタンと電話番号を入れることもある）と<strong>画像なし</strong>（そのほかのページ）。</li>
+      <li>パンくずリストの位置（タイトルの中か、上か）。</li>
+    </ul></div>
+    <div class="stage flush">
+      <section style="position:relative">
+        <div class="ph" style="height:360px;border:none">ページメイン画像（解体工事・更地のイメージ）</div>
+        <div class="wrap" style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center">
+          <div style="background:rgba(255,255,255,.92);padding:28px;max-width:600px;border-radius:4px;display:flex;flex-direction:column;gap:8px">
+            <p style="margin:0;font-size:12px;color:#555"><a href="#">トップ</a> ＞ 解体工事</p>
+            <h1 style="margin:0;font-size:32px;line-height:1.4">春日井市の解体工事</h1>
+            <p style="margin:0;font-size:15px;color:#444">空き家や老朽化した建物の解体から、残置物の撤去まで。お見積もりは無料です。不動産会社だから、解体後の土地の売却・活用まで、まとめてご相談いただけます。</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><a href="#" class="btn btn-p" style="min-height:48px">無料見積もりを依頼する</a><span style="font-size:22px;font-weight:700;align-self:center">0120-686-232</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="stage flush">
+      <section style="background:#ededed;padding:40px 0">
+        <div class="wrap">
+          <p style="margin:0 0 8px;font-size:12px;color:#555"><a href="#">トップ</a> ＞ お知らせ・実績</p>
+          <h1 style="margin:0;font-size:32px">お知らせ・実績</h1>
+          <p style="margin:4px 0 0;font-size:14px;color:#444">当社からのお知らせ、買取・売却の取引実績、解体・リフォームの施工事例、不動産コラムを掲載しています。</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="part" id="B-06">
+    <div class="part-h"><span class="pid">B-06</span><h3 class="pname">ページ内メニュー</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/04_sell-purchase.html">売却・買取</a><a href="../wireframes/05_company.html">会社案内</a><a href="../wireframes/09_demolition.html">解体工事</a><a href="../wireframes/10_reform.html">リフォーム</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>ページの中の各セクションへ移動するメニューです。項目は5〜10個。スマホでの見せ方（横にスクロール、2列にする など）。</li>
+    </ul></div>
+    <div class="stage flush">
+      <nav style="border-bottom:1px solid #d0d0d0"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:12px;padding-bottom:12px;font-size:14px">
+        <a href="#">お悩み</a><a href="#">仲介と買取の違い</a><a href="#">買取できる不動産</a><a href="#">空き家・相続・権利関係</a><a href="#">解決事例</a><a href="#">売り方の選び方</a><a href="#">売却の流れ</a><a href="#">媒介契約の種類</a><a href="#">費用・税金</a><a href="#">よくある質問</a>
+      </div></nav>
+    </div>
+  </div>
+
+  <div class="part" id="B-07">
+    <div class="part-h"><span class="pid">B-07</span><h3 class="pname">セクション見出し</h3></div>
+    <div class="use">使うページ：すべて</div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>4種類：見出しだけ／リード文つき／右に「一覧を見る」つき／中央ぞろえ。</li>
+      <li>セクションの中の小見出し（H3）と、記事・物件詳細で使う線つきの見出しも。</li>
+    </ul></div>
+    <div class="stage">
+      <p class="var">見出しだけ</p>
+      <p class="eyebrow">WORRIES</p><h2 class="h2">こんなお悩みありませんか？</h2>
+      <p class="var">リード文つき</p>
+      <p class="eyebrow">BUYBACK TARGET</p><h2 class="h2">当社が買い取れる不動産</h2>
+      <p style="margin:-8px 0 0;font-size:15px;color:#444">物件の種類や状態による一律の制限は設けず、1件ずつ判断します。</p>
+      <p class="var">右に「一覧を見る」つき</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px"><div><p class="eyebrow">FOR SALE</p><h2 class="h2" style="margin-bottom:0">販売中の物件</h2></div><a href="#" style="font-size:14px;font-weight:700">一覧を見る →</a></div>
+      <p class="var">中央ぞろえ（トップなど）</p>
+      <h2 class="h2" style="text-align:center;margin:0">そんなお悩みは、ファルコン不動産にお任せください！</h2>
+      <p class="var">小見出し（H3）</p>
+      <h3 style="font-size:20px;margin:0">相続不動産の売却までの流れ</h3>
+      <p class="var">線つきの見出し（物件詳細・記事）</p>
+      <h2 class="h3" style="margin:0">物件概要</h2>
+    </div>
+  </div>
+
+  <div class="part" id="B-08">
+    <div class="part-h"><span class="pid">B-08</span><h3 class="pname">セクションの背景</h3></div>
+    <div class="use">使うページ：すべて</div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>今はセクションごとに<strong>白とグレーを交互</strong>にしています。区切り方（背景色・線・模様など）のルールを決めてください。</li>
+      <li>強く見せたいセクション用に、メインの色の背景（<a href="#C-19">C-19</a> の大きい帯）もあります。</li>
+    </ul></div>
+    <div class="stage flush">
+      <div style="padding:24px 32px;background:#fff">白のセクション</div>
+      <div style="padding:24px 32px;background:#f4f4f4">グレーのセクション</div>
+      <div style="padding:24px 32px;background:#fff">白のセクション</div>
+      <div style="padding:24px 32px;background:#1f4e8c;color:#fff">メインの色のセクション（まとめの問い合わせなど）</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ C -->
+<section class="grp" id="C">
+  <h2 class="grp-h">C. 内容のパーツ<small>下層ページは、主にこのパーツを組み合わせて作ります</small></h2>
+
+  <div class="part" id="C-01">
+    <div class="part-h"><span class="pid">C-01</span><h3 class="pname">お悩みリスト（チェック付き）</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/04_sell-purchase.html#worry">売却・買取</a><a href="../wireframes/09_demolition.html#worry">解体工事</a><a href="../wireframes/10_reform.html#worry">リフォーム</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>項目は4〜8個。PCは2〜3列、スマホは1列。下に一言を添えることがあります。</li></ul></div>
+    <div class="stage">
+      <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px">
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;gap:12px;align-items:center;font-size:15px"><span style="width:20px;height:20px;border:2px solid #1f4e8c;border-radius:2px;flex:0 0 20px"></span>空き家になった実家を解体したい</li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;gap:12px;align-items:center;font-size:15px"><span style="width:20px;height:20px;border:2px solid #1f4e8c;border-radius:2px;flex:0 0 20px"></span>建物が古く、倒壊や近所への迷惑が心配</li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;gap:12px;align-items:center;font-size:15px"><span style="width:20px;height:20px;border:2px solid #1f4e8c;border-radius:2px;flex:0 0 20px"></span>家財道具や不用品が残ったままになっている</li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;gap:12px;align-items:center;font-size:15px"><span style="width:20px;height:20px;border:2px solid #1f4e8c;border-radius:2px;flex:0 0 20px"></span>解体費用がいくらかかるかわからない</li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;gap:12px;align-items:center;font-size:15px"><span style="width:20px;height:20px;border:2px solid #1f4e8c;border-radius:2px;flex:0 0 20px"></span>解体した後の土地をどうするか決めていない</li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;gap:12px;align-items:center;font-size:15px"><span style="width:20px;height:20px;border:2px solid #1f4e8c;border-radius:2px;flex:0 0 20px"></span>どの解体業者に頼めばいいかわからない</li>
+      </ul>
+      <p style="margin:24px 0 0;font-size:15px;font-weight:700;color:#1f4e8c">不動産の売却・購入を伴わない、解体工事だけのご相談も承ります。</p>
+    </div>
+  </div>
+
+  <div class="part" id="C-02">
+    <div class="part-h"><span class="pid">C-02</span><h3 class="pname">お悩みカード（イラスト付き）</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/01_top.html#worry">トップ</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>イラスト＋短い文の4枚。イラストのテイスト（線画・人物入り など）もご提案ください。</li></ul></div>
+    <div class="stage">
+      <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px">
+        <li style="background:#fff;border:1px solid #d0d0d0;border-radius:4px;display:flex;flex-direction:column"><div class="ph" style="height:120px;border:none;border-bottom:1px solid #c8c8c8">イラスト</div><span style="padding:16px;font-size:15px;font-weight:700">「できるだけ早く不動産を売りたい！」</span></li>
+        <li style="background:#fff;border:1px solid #d0d0d0;border-radius:4px;display:flex;flex-direction:column"><div class="ph" style="height:120px;border:none;border-bottom:1px solid #c8c8c8">イラスト</div><span style="padding:16px;font-size:15px;font-weight:700">「急いで現金化したい！」</span></li>
+        <li style="background:#fff;border:1px solid #d0d0d0;border-radius:4px;display:flex;flex-direction:column"><div class="ph" style="height:120px;border:none;border-bottom:1px solid #c8c8c8">イラスト</div><span style="padding:16px;font-size:15px;font-weight:700">「何か月も買主を探すのは面倒…」</span></li>
+        <li style="background:#fff;border:1px solid #d0d0d0;border-radius:4px;display:flex;flex-direction:column"><div class="ph" style="height:120px;border:none;border-bottom:1px solid #c8c8c8">イラスト</div><span style="padding:16px;font-size:15px;font-weight:700">「問い合わせをしても、不動産会社の対応が遅い…」</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="part" id="C-03">
+    <div class="part-h"><span class="pid">C-03</span><h3 class="pname">特長カード（番号＋見出し＋文）</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/09_demolition.html#merit">解体工事</a><a href="../wireframes/10_reform.html#merit">リフォーム</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>3〜4枚。番号の代わりにアイコンを入れる形もご用意ください。</li></ul></div>
+    <div class="stage">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px">
+        <div style="border:2px solid #1f4e8c;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">POINT 01</span><strong style="font-size:18px">解体後の土地も、まとめてご相談</strong><span style="font-size:14px;color:#444">解体した土地の売却・買取・活用まで、不動産会社として一貫してご提案します。</span></div>
+        <div style="border:2px solid #1f4e8c;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">POINT 02</span><strong style="font-size:18px">解体するか、そのまま売るかから比較</strong><span style="font-size:14px;color:#444">古家付きのまま売る・当社が買い取るなど、解体しない選択肢も含めて、費用と手取りを比べてご提案します。</span></div>
+        <div style="border:2px solid #1f4e8c;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">POINT 03</span><strong style="font-size:18px">空き家・相続・権利関係もあわせて</strong><span style="font-size:14px;color:#444">相続した空き家や共有名義など、解体の前に整理が必要なことも、あわせてご相談いただけます。</span></div>
+        <div style="border:2px solid #1f4e8c;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">POINT 04</span><strong style="font-size:18px">見積もり無料・業者選びもお任せ</strong><span style="font-size:14px;color:#444">現地調査とお見積もりは無料です。提携業者のご紹介まで、当社が窓口になります。</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="C-04">
+    <div class="part-h"><span class="pid">C-04</span><h3 class="pname">画像付きカード（画像＋見出し＋文）</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/04_sell-purchase.html#vacant">売却・買取（解決方法）</a><a href="../wireframes/09_demolition.html#service">解体工事</a><a href="../wireframes/10_reform.html#service">リフォーム</a><a href="../wireframes/01_top.html#works">トップ（解体・リフォーム）</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>4〜6枚並べる小さいカードと、2枚並べる大きいカード（リンク付き）の2種類。</li>
+      <li>文がないとき（見出しだけ）でも崩れないようにしてください。</li>
+    </ul></div>
+    <div class="stage gray">
+      <p class="var">小さいカード（4〜6枚）</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px">
+        <div style="background:#fff;border:1px solid #d0d0d0;border-radius:4px;overflow:hidden;display:flex;flex-direction:column"><div class="ph" style="height:120px;border:none;border-bottom:1px solid #c8c8c8">イラスト</div><div style="padding:20px;display:flex;flex-direction:column;gap:6px"><strong style="font-size:17px">仲介で売却する</strong><span style="font-size:14px;color:#444">相場に近い価格で売却し、相続人で分けやすい現金にします。</span></div></div>
+        <div style="background:#fff;border:1px solid #d0d0d0;border-radius:4px;overflow:hidden;display:flex;flex-direction:column"><div class="ph" style="height:120px;border:none;border-bottom:1px solid #c8c8c8">イラスト</div><div style="padding:20px;display:flex;flex-direction:column;gap:6px"><strong style="font-size:17px">当社が買い取る</strong><span style="font-size:14px;color:#444">荷物や植木が残ったまま・古家付きのままでも、現状のまま買い取ります。</span></div></div>
+        <div style="background:#fff;border:1px solid #d0d0d0;border-radius:4px;overflow:hidden;display:flex;flex-direction:column"><div class="ph" style="height:120px;border:none;border-bottom:1px solid #c8c8c8">イラスト</div><div style="padding:20px;display:flex;flex-direction:column;gap:6px"><strong style="font-size:17px">解体・更地にして売る</strong><span style="font-size:14px;color:#444">建物の状態によっては、更地にした方が早く売れる場合があります。</span></div></div>
+        <div style="background:#fff;border:1px solid #d0d0d0;border-radius:4px;overflow:hidden;display:flex;flex-direction:column"><div class="ph" style="height:120px;border:none;border-bottom:1px solid #c8c8c8">イラスト</div><div style="padding:20px;display:flex;flex-direction:column;gap:6px"><strong style="font-size:17px">管理・活用する</strong><span style="font-size:14px;color:#444">すぐに売らない空き家の管理や、賃貸での活用をご提案します。</span></div></div>
+      </div>
+      <p class="var">大きいカード（2枚・リンク付き）</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:24px">
+        <a href="#" class="card" style="display:flex;flex-direction:column;text-decoration:none;color:#222"><div class="ph" style="height:200px;border:none;border-bottom:1px solid #c8c8c8">解体工事の写真</div><div style="padding:24px;display:flex;flex-direction:column;gap:8px"><strong style="font-size:20px">解体工事</strong><span style="font-size:14px;color:#444">木造・鉄骨造・RC造の解体、空き家・老朽化した建物の解体、残置物の撤去まで。解体後の土地の売却・買取もご相談いただけます。</span><span style="font-size:14px;font-weight:700;color:#1f4e8c">解体工事について見る →</span></div></a>
+        <a href="#" class="card" style="display:flex;flex-direction:column;text-decoration:none;color:#222"><div class="ph" style="height:200px;border:none;border-bottom:1px solid #c8c8c8">リフォーム工事の写真</div><div style="padding:24px;display:flex;flex-direction:column;gap:8px"><strong style="font-size:20px">リフォーム工事</strong><span style="font-size:14px;color:#444">戸建て・マンションのリフォーム、外壁塗装・屋根、水回り、内装・原状回復、リノベーションまで。購入・売却とあわせたご相談も歓迎です。</span><span style="font-size:14px;font-weight:700;color:#1f4e8c">リフォーム工事について見る →</span></div></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="C-05">
+    <div class="part-h"><span class="pid">C-05</span><h3 class="pname">箇条書きボックス（見出し＋箇条書き）</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/04_sell-purchase.html#target">売却・買取（買い取れる不動産・お悩み3種）</a><a href="../wireframes/02_property-list.html#guide">物件一覧（購入ガイド）</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>通常と強調（枠を太く・色を付ける）の2種類。箇条書きは1列と2列があります。</li></ul></div>
+    <div class="stage">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:24px">
+        <div style="border:1px solid #d0d0d0;border-radius:4px;padding:24px"><strong style="font-size:18px">一般的な不動産</strong>
+          <ul style="margin:12px 0 0;padding-left:20px;font-size:15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px"><li>中古一戸建て</li><li>土地</li><li>古家付き土地・空き家</li><li>マンション</li><li>アパートなどの収益物件</li><li>店舗・事務所などの事業用物件</li><li>農地・山林</li></ul></div>
+        <div style="border:2px solid #1f4e8c;border-radius:4px;padding:24px"><strong style="font-size:18px">事情のある不動産</strong>
+          <ul style="margin:12px 0 0;padding-left:20px;font-size:15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px"><li>共有持分</li><li>借地権・底地</li><li>再建築不可物件</li><li>市街化調整区域内の不動産</li><li>土地区画整理事業区域内の不動産</li><li>事故物件・心理的瑕疵物件</li><li>境界未確定・越境物件</li><li>傾斜地・崖地</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="C-06">
+    <div class="part-h"><span class="pid">C-06</span><h3 class="pname">強調ボックス・補足ボックス</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/04_sell-purchase.html#compare">売却・買取</a><a href="../wireframes/02_property-list.html#guide">物件一覧（購入ガイド）</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>強調ボックス（大事なことをまとめる）と、補足ボックス（グレーで控えめに）。</li></ul></div>
+    <div class="stage">
+      <p class="var">強調ボックス</p>
+      <div style="background:#fff;border:2px solid #1f4e8c;border-radius:4px;padding:28px 32px">
+        <p class="eyebrow">BUYBACK</p>
+        <h3 style="margin:4px 0 16px;font-size:22px">自社買取だからできる「ファルコン不動産の買取」</h3>
+        <ul style="margin:0;padding-left:20px;font-size:15px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:8px 32px"><li>当社が買主です。仲介手数料は一切かかりません</li><li>契約からお引越しまでのスケジュールは、売主様のご都合を最優先します</li><li>建物の中や外の荷物、植木などの残置物を処分する必要はありません</li><li>建物が古くても、現状のままお引渡しいただけます</li></ul>
+      </div>
+      <p class="var">補足ボックス</p>
+      <div style="background:#f4f4f4;border-radius:4px;padding:24px"><strong style="font-size:16px">販売活動の例（STEP 05）</strong>
+        <ul style="margin:8px 0 0;padding-left:20px;font-size:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 24px"><li>レインズ（不動産会社間の物件情報網）への登録</li><li>不動産ポータルサイトへの掲載</li><li>自社ホームページへの掲載</li><li>店内掲示</li><li>ポスティング広告</li><li>新聞折込広告への掲載</li></ul></div>
+    </div>
+  </div>
+
+  <div class="part" id="C-07">
+    <div class="part-h"><span class="pid">C-07</span><h3 class="pname">写真＋文章（左右交互）</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/05_company.html#reason">会社案内（選ばれる理由）</a><a href="../wireframes/04_sell-purchase.html#cost">売却・買取（費用・税金）</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>写真が左・右の両方。番号あり・なし。スマホでは写真が上。</li></ul></div>
+    <div class="stage">
+      <div style="display:flex;flex-direction:column;gap:40px">
+        <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:center"><div class="ph" style="flex:1 1 360px;height:240px">写真</div><div style="flex:1 1 440px;display:flex;flex-direction:column;gap:8px"><span style="font-size:36px;font-weight:700;color:#1f4e8c;line-height:1">01</span><strong style="font-size:20px">自社買取だからこその、スピードと安心。</strong><span style="font-size:15px;color:#444">仲介を介さない直接買取により、スムーズな売却を実現します。安定した財務基盤と自己資金による買取力があるため、社内ですばやく判断し、柔軟な条件をご提示できます。対応や回答の早さは、お客様からもよく評価をいただいています。</span></div></div>
+        <div style="display:flex;flex-wrap:wrap-reverse;gap:32px;align-items:center;flex-direction:row-reverse"><div class="ph" style="flex:1 1 360px;height:240px">写真</div><div style="flex:1 1 440px;display:flex;flex-direction:column;gap:8px"><span style="font-size:36px;font-weight:700;color:#1f4e8c;line-height:1">02</span><strong style="font-size:20px">一人ひとりに、最適な売却戦略を。</strong><span style="font-size:15px;color:#444">仲介・直接買取・買取保証・リースバックなど、お客様の事情に合わせた売却方法をご提案します。メリットもデメリットも正直にお伝えし、司法書士などの専門家とも連携して、売却に伴う煩雑な手続きもまとめてお任せいただけます。</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="C-08">
+    <div class="part-h"><span class="pid">C-08</span><h3 class="pname">事業責任者あいさつ</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/05_company.html#message">会社案内（全文）</a><a href="../wireframes/01_top.html#message">トップ（小さい帯）</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>全文版（写真・見出し・本文・署名・経歴）と、トップに置く小さい帯の2種類。</li></ul></div>
+    <div class="stage gray">
+      <p class="var">全文版</p>
+      <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+        <div class="ph" style="flex:1 1 300px;height:380px">事業責任者写真</div>
+        <div style="flex:999 1 480px;display:flex;flex-direction:column;gap:12px">
+          <p class="eyebrow">MESSAGE｜事業責任者あいさつ</p>
+          <h2 class="h2" style="margin-bottom:8px">不動産の価値を見極め、次の未来へ。</h2>
+          <p style="margin:0;font-size:15px">不動産は、世の中でも最大規模の金額が動く取引の一つであり、お客様の人生や大切な資産に深く関わる仕事です。まだ評価されていない価値を見極め、課題を解決し、新たな価値を生み出す。その奥深さに惹かれ、この業界に入りました。（以下、本文が続きます）</p>
+          <p style="margin:8px 0 0;font-size:15px;text-align:right">ファルコン不動産 事業責任者　<strong>五十君 秦之介</strong></p>
+          <dl style="margin:8px 0 0;padding-top:16px;border-top:1px solid #d0d0d0;display:grid;grid-template-columns:96px 1fr;gap:8px;font-size:14px"><dt style="color:#555">経歴</dt><dd style="margin:0">水力発電所の現場監督（5年）、リフォーム営業を経て不動産業界へ。建設・住宅・不動産関連の業界歴 約13年</dd><dt style="color:#555">ひとこと</dt><dd style="margin:0">不動産の可能性を見極め、どのような難しい案件にも解決への道筋を見出します。</dd></dl>
+        </div>
+      </div>
+      <p class="var">小さい帯（トップ）</p>
+      <a href="#" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;border:1px solid #d0d0d0;border-radius:4px;padding:20px 24px;text-decoration:none;color:#222;background:#fff">
+        <span class="ph" style="width:96px;height:96px;border-radius:50%;flex:none">写真</span>
+        <span style="flex:1 1 240px;display:flex;flex-direction:column;gap:2px"><span class="eyebrow">MESSAGE</span><strong style="font-size:20px">事業責任者あいさつ</strong><span style="font-size:14px;color:#444">ファルコン不動産 事業責任者　五十君 秦之介</span></span>
+        <span class="btn btn-o" style="min-width:220px">事業責任者あいさつを読む →</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="part" id="C-09">
+    <div class="part-h"><span class="pid">C-09</span><h3 class="pname">数字（実績）</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/01_top.html#case">トップ</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>4つ並べます。いちばん伝えたい数字（買取実績）を強調。数字の下に補足が入ることがあります。</li></ul></div>
+    <div class="stage">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px">
+        <div style="border:2px solid #1f4e8c;padding:24px;text-align:center"><div style="font-size:13px;color:#555">買取実績</div><div style="font-size:36px;font-weight:700;color:#1f4e8c">[000] 件</div></div>
+        <div style="border:1px solid #d0d0d0;padding:24px;text-align:center"><div style="font-size:13px;color:#555">査定結果のご報告</div><div style="font-size:32px;font-weight:700">最短即日</div></div>
+        <div style="border:1px solid #d0d0d0;padding:24px;text-align:center"><div style="font-size:13px;color:#555">春日井での不動産事業</div><div style="font-size:32px;font-weight:700">約19 年</div><div style="font-size:12px;color:#555">2007年 不動産部開設</div></div>
+        <div style="border:1px solid #d0d0d0;padding:24px;text-align:center"><div style="font-size:13px;color:#555">会社設立</div><div style="font-size:32px;font-weight:700">1990 年</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="C-10">
+    <div class="part-h"><span class="pid">C-10</span><h3 class="pname">吹き出し・タグ並び</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/01_top.html#oldhouse">トップ（古い家・空き家、他社で断られた不動産）</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>お客様の声のような吹き出し（3つ）と、短い言葉をたくさん並べるタグ（9〜12個）。</li></ul></div>
+    <div class="stage gray">
+      <p class="var">吹き出し</p>
+      <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px">
+        <li style="background:#fff;border:1px solid #d0d0d0;border-radius:24px;padding:16px 20px;font-size:15px;font-weight:700;text-align:center">「古いから売れないかも…」</li>
+        <li style="background:#fff;border:1px solid #d0d0d0;border-radius:24px;padding:16px 20px;font-size:15px;font-weight:700;text-align:center">「雨漏りしているけど大丈夫？」</li>
+        <li style="background:#fff;border:1px solid #d0d0d0;border-radius:24px;padding:16px 20px;font-size:15px;font-weight:700;text-align:center">「荷物が残っているけど売却できる？」</li>
+      </ul>
+      <p class="var">タグ並び</p>
+      <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px">
+        <li style="background:#fff;border:1px solid #c8c8c8;border-radius:999px;padding:6px 14px;font-size:14px">共有持分</li><li style="background:#fff;border:1px solid #c8c8c8;border-radius:999px;padding:6px 14px;font-size:14px">借地権・底地</li><li style="background:#fff;border:1px solid #c8c8c8;border-radius:999px;padding:6px 14px;font-size:14px">再建築不可・接道の問題</li><li style="background:#fff;border:1px solid #c8c8c8;border-radius:999px;padding:6px 14px;font-size:14px">境界未確定・越境</li><li style="background:#fff;border:1px solid #c8c8c8;border-radius:999px;padding:6px 14px;font-size:14px">市街化調整区域</li><li style="background:#fff;border:1px solid #c8c8c8;border-radius:999px;padding:6px 14px;font-size:14px">土地区画整理事業の区域内</li><li style="background:#fff;border:1px solid #c8c8c8;border-radius:999px;padding:6px 14px;font-size:14px">傾斜地・崖地</li><li style="background:#fff;border:1px solid #c8c8c8;border-radius:999px;padding:6px 14px;font-size:14px">事故物件・心理的瑕疵物件</li><li style="background:#fff;border:1px solid #c8c8c8;border-radius:999px;padding:6px 14px;font-size:14px">農地・山林</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="part" id="C-11">
+    <div class="part-h"><span class="pid">C-11</span><h3 class="pname">比較表</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/04_sell-purchase.html#compare">売却・買取（仲介と買取）</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>2つを比べる表です。おすすめしたい側（当社が買い取る）を目立たせてください。</li>
+      <li><strong>スマホでの見せ方</strong>（横にスクロール、項目ごとにカードにする など）をご提案ください。</li>
+    </ul></div>
+    <div class="stage">
+      <div style="overflow-x:auto"><table class="tbl" style="min-width:640px">
+        <thead><tr><th scope="col"></th><th scope="col">仲介で売る</th><th scope="col">当社が買い取る</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">こんな方に</th><td>少しでも高く売りたい／時間に余裕がある</td><td>早く現金化したい／近所に知られたくない</td></tr>
+          <tr><th scope="row">売却価格</th><td>相場価格での売却を目指せる</td><td>市場相場の60〜80％程度が目安（物件の状態・立地・権利関係等により異なります）</td></tr>
+          <tr><th scope="row">売却までの期間</th><td>3〜6か月程度</td><td>最短当日（条件が整った場合）</td></tr>
+          <tr><th scope="row">仲介手数料</th><td>必要（成約価格×3%＋6万円＋税 が上限）</td><td>不要</td></tr>
+          <tr><th scope="row">契約不適合責任</th><td>あり（期間は契約による）</td><td>免責（建物が古くても現状のままお引渡し）</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="part" id="C-12">
+    <div class="part-h"><span class="pid">C-12</span><h3 class="pname">データの表（項目と内容）</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/05_company.html#profile">会社案内（会社概要）</a><a href="../wireframes/03_property-detail.html">物件詳細（物件概要）</a><a href="../wireframes/06_news-detail.html">記事詳細（物件概要）</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>2列版（会社概要）と4列版（物件概要。スマホでは2列に折り返す）。項目が長い行・複数行の内容もあります。</li></ul></div>
+    <div class="stage">
+      <p class="var">2列</p>
+      <table class="tbl"><tbody>
+        <tr><th scope="row">会社名</th><td>株式会社ファルコン</td></tr>
+        <tr><th scope="row">屋号</th><td>ファルコン不動産</td></tr>
+        <tr><th scope="row">免許番号</th><td>宅地建物取引業 愛知県知事（4）第20827号</td></tr>
+        <tr><th scope="row">所属団体</th><td>（公社）愛知県宅地建物取引業協会<br>（公社）全国宅地建物取引業保証協会<br>（公社）中部圏不動産流通機構<br>東海不動産公正取引協議会</td></tr>
+      </tbody></table>
+      <p class="var">4列（物件概要）</p>
+      <table class="tbl"><tbody>
+        <tr><th>価格</th><td>[0,000]万円</td><th>物件種別</th><td>中古一戸建て</td></tr>
+        <tr><th>所在地</th><td colspan="3">愛知県春日井市[町名・番地]</td></tr>
+        <tr><th>土地面積</th><td>[000.00]㎡（公簿）</td><th>建物面積</th><td>[000.00]㎡</td></tr>
+        <tr><th>用途地域</th><td>[第一種低層住居専用地域]</td><th>建ぺい率／容積率</th><td>[50]%／[100]%</td></tr>
+        <tr><th>取引態様</th><td>[売主／媒介]</td><th>情報更新日</th><td>[2026.10.19]</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="part" id="C-13">
+    <div class="part-h"><span class="pid">C-13</span><h3 class="pname">料金表</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/09_demolition.html#price">解体工事</a><a href="../wireframes/10_reform.html#price">リフォーム</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>工事の内容と費用の目安。金額は公開後に追加します（行の数も変わります）。表の下に注記が入ります。</li></ul></div>
+    <div class="stage gray">
+      <table class="tbl">
+        <thead><tr><th scope="col">工事の内容</th><th scope="col">費用の目安</th></tr></thead>
+        <tbody><tr><th scope="row" style="width:40%">木造の建物</th><td>[0〜0万円]／坪</td></tr><tr><th scope="row">鉄骨造の建物</th><td>[0〜0万円]／坪</td></tr><tr><th scope="row">RC造（鉄筋コンクリート造）の建物</th><td>[0〜0万円]／坪</td></tr><tr><th scope="row">残置物撤去・不用品処分</th><td>[00,000円〜]</td></tr><tr><th scope="row">ブロック塀・庭木・物置などの撤去</th><td>[00,000円〜]</td></tr></tbody>
+      </table>
+      <p style="margin:12px 0 0;font-size:13px;color:#555">※建物の規模・立地・前面道路の幅・アスベストの有無などによって変わります。正確な費用は、現地調査のうえでお見積もりします。</p>
+    </div>
+  </div>
+
+  <div class="part" id="C-14">
+    <div class="part-h"><span class="pid">C-14</span><h3 class="pname">流れ（ステップ）</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/04_sell-purchase.html#flow">売却・買取（5ステップ・10ステップ・6ステップ）</a><a href="../wireframes/02_property-list.html#guide">物件一覧（購入の流れ 13ステップ）</a><a href="../wireframes/09_demolition.html#flow">解体工事（7ステップ）</a><a href="../wireframes/10_reform.html#flow">リフォーム（7ステップ）</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>3種類：<strong>A 説明つき</strong>（5〜10ステップ）、<strong>B コンパクト</strong>（タイトルだけ。<strong>13ステップまで</strong>入るもの）、<strong>C 時期・お支払いのラベル付き</strong>。</li>
+      <li>ステップの間の矢印やつながりの見せ方。スマホでは縦に並べる形をご用意ください。</li>
+    </ul></div>
+    <div class="stage">
+      <p class="var">A 説明つき（買取の流れ）</p>
+      <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px">
+        <li style="border:2px solid #1f4e8c;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 01</span><strong style="font-size:17px">ご相談</strong><span style="font-size:14px;color:#444">お電話・メールで、物件の場所や状況をお聞かせください。</span></li>
+        <li style="border:2px solid #1f4e8c;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 02</span><strong style="font-size:17px">現地確認・査定</strong><span style="font-size:14px;color:#444">物件を拝見し、買取価格を査定します。査定結果は最短即日でお伝えします。</span></li>
+        <li style="border:2px solid #1f4e8c;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 03</span><strong style="font-size:17px">買取価格のご提示</strong><span style="font-size:14px;color:#444">価格とお引渡しの時期をご提案します。売らなくても構いません。</span></li>
+        <li style="border:2px solid #1f4e8c;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 04</span><strong style="font-size:17px">ご契約</strong><span style="font-size:14px;color:#444">価格・時期にご納得いただけたら、売買契約を結びます。</span></li>
+        <li style="border:2px solid #1f4e8c;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 05</span><strong style="font-size:17px">決済・現金化</strong><span style="font-size:14px;color:#444">代金をお支払いして完了です。条件が整えば、最短当日で現金化できます。</span></li>
+      </ol>
+      <p class="var">B コンパクト（購入の流れ 13ステップ）</p>
+      <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px">
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 01</span><strong style="font-size:15px">ご相談</strong></li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 02</span><strong style="font-size:15px">資金計画・住宅ローン事前審査</strong></li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 03</span><strong style="font-size:15px">物件選び</strong></li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 04</span><strong style="font-size:15px">現地ご案内</strong></li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 05</span><strong style="font-size:15px">購入お申し込み</strong><span style="margin-top:4px;align-self:flex-start;font-size:12px;font-weight:700;border:1px solid #b3261e;color:#b3261e;padding:0 8px;border-radius:2px">お支払い：申込証拠金</span></li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 06</span><strong style="font-size:15px">物件調査</strong></li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 07</span><strong style="font-size:15px">重要事項の説明</strong></li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 08</span><strong style="font-size:15px">ご契約</strong><span style="margin-top:4px;align-self:flex-start;font-size:12px;font-weight:700;border:1px solid #b3261e;color:#b3261e;padding:0 8px;border-radius:2px">お支払い：手付金</span></li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 09</span><strong style="font-size:15px">住宅ローンなどのお申し込み</strong></li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 10</span><strong style="font-size:15px">住宅ローンの契約</strong></li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 11</span><strong style="font-size:15px">残金のお支払い・鍵のお引渡し</strong><span style="margin-top:4px;align-self:flex-start;font-size:12px;font-weight:700;border:1px solid #b3261e;color:#b3261e;padding:0 8px;border-radius:2px">お支払い：残金</span></li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 12</span><strong style="font-size:15px">リフォーム工事</strong></li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 13</span><strong style="font-size:15px">ご入居</strong></li>
+      </ol>
+      <p class="var">C 時期・お支払いのラベル付き（仲介の流れ）</p>
+      <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#555">ご相談</span><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 01</span><strong style="font-size:17px">ご相談</strong><span style="font-size:14px;color:#444">売却をお考えの不動産についてお伺いします。わからないことは何でもご相談ください。担当スタッフが最後までサポートします。</span></li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#555">ご契約</span><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 08</span><strong style="font-size:17px">売買契約</strong><span style="font-size:14px;color:#444">契約内容をご確認いただき、売買契約を結びます。買主様から手付金を受け取ります。</span><span style="margin-top:4px;align-self:flex-start;font-size:13px;font-weight:700;border:1px solid #b3261e;color:#b3261e;padding:2px 10px;border-radius:2px">お支払い：仲介手数料</span></li>
+        <li style="border:1px solid #d0d0d0;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#555">お引渡し</span><span style="font-size:13px;font-weight:700;color:#1f4e8c">STEP 10</span><strong style="font-size:17px">お引渡し</strong><span style="font-size:14px;color:#444">買主様から残代金を受け取り、売却にかかった費用を精算します。物件の鍵を買主様へお渡しして、売却完了です。</span><span style="margin-top:4px;align-self:flex-start;font-size:13px;font-weight:700;border:1px solid #b3261e;color:#b3261e;padding:2px 10px;border-radius:2px">お支払い：売却にかかる費用</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="part" id="C-15">
+    <div class="part-h"><span class="pid">C-15</span><h3 class="pname">よくある質問（開閉式）</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/04_sell-purchase.html#faq">売却・買取</a><a href="../wireframes/09_demolition.html#faq">解体工事</a><a href="../wireframes/10_reform.html#faq">リフォーム</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>閉じているとき・開いたときの2つ。Q と A の見せ方、開閉のアイコン。</li></ul></div>
+    <div class="stage gray">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <details style="background:#fff;border:1px solid #d0d0d0;border-radius:4px;padding:16px 20px"><summary style="font-weight:700;font-size:15px;cursor:pointer">Q. 査定は本当に無料ですか？</summary><p style="margin:12px 0 0;font-size:14px;color:#444">A. はい、無料です。秘密厳守で対応しますので、安心してご相談ください。</p></details>
+        <details open style="background:#fff;border:1px solid #d0d0d0;border-radius:4px;padding:16px 20px"><summary style="font-weight:700;font-size:15px;cursor:pointer">Q. 家の中の荷物はどうすればいいですか？（開いた状態）</summary><p style="margin:12px 0 0;font-size:14px;color:#444">A. 当社が買い取る場合は、建物の中や外の荷物・植木などはそのままで構いません。処分していただく必要はありません。仲介で売却する場合の片付けについてもご相談ください。</p></details>
+        <details style="background:#fff;border:1px solid #d0d0d0;border-radius:4px;padding:16px 20px"><summary style="font-weight:700;font-size:15px;cursor:pointer">Q. 住宅ローンが残っていても売却できますか？</summary><p style="margin:12px 0 0;font-size:14px;color:#444">A. はい、売却できます。売却代金で残りの住宅ローンを返済します。売却代金だけでは返済しきれない場合も、まずはご相談ください。</p></details>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="C-16">
+    <div class="part-h"><span class="pid">C-16</span><h3 class="pname">売却タイプ診断</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/04_sell-purchase.html#type">売却・買取</a>（実際の動きはこのリンク先で確認できます）</div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>「はい」「いいえ」で質問が進み、4つのタイプのどれかが表示されます。<strong>質問の画面</strong>と<strong>結果の画面</strong>、その下の<strong>4タイプの説明カード</strong>。</li>
+      <li>図解（関係図）のテイストもご提案ください。</li>
+    </ul></div>
+    <div class="stage gray">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:24px">
+        <div><p class="var">質問の画面</p>
+          <div style="border:2px solid #1f4e8c;border-radius:4px;padding:40px 24px;background:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px">
+            <span style="font-size:13px;font-weight:700;color:#1f4e8c;letter-spacing:.1em">質問 2／3</span>
+            <strong style="font-size:24px;line-height:1.5">手間をかけずに現金化したい</strong>
+            <div style="display:flex;gap:16px"><span class="btn btn-p" style="min-width:140px;min-height:56px;font-size:17px">はい</span><span class="btn btn-o" style="min-width:140px;min-height:56px;font-size:17px">いいえ</span></div>
+            <div style="display:flex;gap:24px;font-size:13px"><a href="#">← ひとつ戻る</a><a href="#">最初からやり直す</a></div>
+          </div></div>
+        <div><p class="var">結果の画面</p>
+          <div style="border:2px solid #1f4e8c;border-radius:4px;padding:40px 24px;background:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
+            <span style="font-size:13px;font-weight:700;color:#1f4e8c;letter-spacing:.1em">診断結果</span>
+            <span style="font-size:15px">あなたにおすすめの売り方は</span>
+            <strong style="font-size:24px"><span style="display:inline-block;margin-right:12px;background:#1f4e8c;color:#fff;font-size:14px;padding:2px 10px;border-radius:2px;vertical-align:middle">タイプB</span>買取による売却</strong>
+            <p style="margin:0;font-size:14px;color:#444">当社が直接買い取るので、いつ・いくらで売れるかがすぐに決まり、周囲に知られずに売却できます。</p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px"><span class="btn btn-p">詳しく見る</span><span class="btn btn-o">この売り方で相談する</span></div>
+          </div></div>
+      </div>
+      <p class="var">4タイプの説明カード</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:24px">
+        <div style="background:#fff;border:1px solid #d0d0d0;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:12px"><span style="background:#1f4e8c;color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:2px">タイプA</span><strong style="font-size:20px">リースバック</strong></div>
+          <p style="margin:0;font-size:14px;color:#444">お客様が所有しているご自宅を当社が買い取り、売却後は賃貸借契約を結んで、今までどおり住み続けていただける方法です。家賃や将来の買い戻しなどの条件は、個別にご相談ください。</p>
+          <div class="ph" style="height:120px">図解（売主 → 売却 → 当社／当社 → 賃貸 → 売主）</div>
+          <div style="background:#f4f4f4;padding:12px 16px;border-radius:2px"><strong style="font-size:13px">他にもこんな方におすすめ</strong><p style="margin:4px 0 0;font-size:13px;color:#444">子どもの学区を変えたくない／住み慣れた家から引っ越したくない／店舗として登録していて移転できない／ローンの返済が苦しい／家を売って老後の資金にしたい／買い替えたいが手付金がない／相続対策で財産を整理したい など</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="C-17">
+    <div class="part-h"><span class="pid">C-17</span><h3 class="pname">解決事例カード（お悩み→解決）</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/04_sell-purchase.html#case">売却・買取</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>文章だけの事例カード（写真なし）。「お悩み」と「解決」の対比を分かりやすく。2〜6件。</li></ul></div>
+    <div class="stage">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px">
+        <article style="border:1px solid #d0d0d0;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:8px"><span class="tag" style="align-self:flex-start">相続・共有名義</span><strong style="font-size:17px">春日井市 相続した共有名義の土地</strong><span style="font-size:14px;color:#444"><strong>お悩み：</strong>相続人が複数いて権利関係が複雑になり、売却の手続きを進められない状況でした。</span><span style="font-size:14px;color:#444"><strong>解決：</strong>司法書士などの専門家と連携して、相続手続きと共有者間の権利調整を実施。売却に必要な条件を整理し、当社が買い取って解決しました。</span></article>
+        <article style="border:1px solid #d0d0d0;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:8px"><span class="tag" style="align-self:flex-start">空き家</span><strong style="font-size:17px">春日井市 長く空き家だった築古の一戸建て</strong><span style="font-size:14px;color:#444"><strong>お悩み：</strong>長期間放置された空き家で、建物の老朽化や残置物があり、維持管理や解体費用に悩まれていました。</span><span style="font-size:14px;color:#444"><strong>解決：</strong>当社が現状のまま直接買取。残置物の撤去・建物の解体も当社で手配し、売主様の負担を軽減。土地として再生し、新たな活用につなげました。</span></article>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="C-18">
+    <div class="part-h"><span class="pid">C-18</span><h3 class="pname">施工前・施工後カード（買取時・販売中カード）</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/09_demolition.html#works">解体工事</a><a href="../wireframes/10_reform.html#works">リフォーム</a><a href="../wireframes/01_top.html#case">トップ（買取実績）</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>写真2枚を並べて、変化が分かるカード。施工事例（施工前→施工後）と買取実績（買取時→販売中）で同じ形を使います。</li>
+      <li>記事として登録したものが、新しい順に自動で並びます。</li>
+    </ul></div>
+    <div class="stage">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px">
+        <a href="#" class="card" style="display:flex;flex-direction:column;text-decoration:none;color:#222"><div style="display:grid;grid-template-columns:1fr 1fr"><div class="ph" style="height:140px;border:none;border-right:1px solid #c8c8c8">施工前</div><div class="ph" style="height:140px;border:none">施工後</div></div><div style="padding:16px;display:flex;flex-direction:column;gap:4px"><span class="tag" style="align-self:flex-start">施工事例</span><strong style="font-size:15px">[春日井市 木造2階建ての解体工事]</strong><span style="font-size:13px;color:#555">[工期・費用の目安]</span></div></a>
+        <a href="#" class="card" style="display:flex;flex-direction:column;text-decoration:none;color:#222"><div style="display:grid;grid-template-columns:1fr 1fr"><div class="ph" style="height:140px;border:none;border-right:1px solid #c8c8c8">買取時の写真</div><div class="ph" style="height:140px;border:none">再生後・販売中</div></div><div style="padding:16px;display:flex;flex-direction:column;gap:4px"><span class="tag" style="align-self:flex-start">買取</span><strong style="font-size:15px">春日井市穴橋町 古家付き土地（約120㎡）</strong><span style="font-size:13px;color:#555">2026年10月 買取</span><span style="font-size:14px;font-weight:700;color:#1f4e8c">→ 更地にして、土地として販売中（1,630万円）</span></div></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="C-19">
+    <div class="part-h"><span class="pid">C-19</span><h3 class="pname">問い合わせの帯（CTA）</h3></div>
+    <div class="use">使うページ：すべて（<a href="../wireframes/01_top.html#contact">トップ</a><a href="../wireframes/04_sell-purchase.html#faq">売却・買取</a><a href="../wireframes/06_news-detail.html">記事詳細</a><a href="../wireframes/02_property-list.html">物件一覧</a> など）</div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>4種類：<strong>大</strong>（メインの色の背景。トップのまとめ）、<strong>中</strong>（電話＋簡単な入力欄）、<strong>小</strong>（横長の帯。文章＋ボタン）、<strong>サイドバー</strong>。</li>
+      <li>文言はページごとに変わります（無料査定／無料見積もり／希望条件の登録 など）。</li>
+    </ul></div>
+    <div class="stage flush">
+      <section style="background:#1f4e8c;color:#fff;padding:56px 24px">
+        <div style="display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center;max-width:900px;margin:0 auto">
+          <p class="var" style="color:#dfe8f5;margin:0">大</p>
+          <h2 style="margin:0;font-size:26px;line-height:1.5">不動産を早く売りたいなら、まずはファルコン不動産へ！</h2>
+          <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;width:100%">
+            <li style="background:#fff;color:#1f4e8c;border-radius:4px;padding:14px 16px;font-weight:700">最短当日の現金化も可能！<sup style="font-size:.6em">※</sup></li><li style="background:#fff;color:#1f4e8c;border-radius:4px;padding:14px 16px;font-weight:700">営業担当が迅速に対応！</li><li style="background:#fff;color:#1f4e8c;border-radius:4px;padding:14px 16px;font-weight:700">直接買取なら仲介手数料0円！</li>
+          </ul>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;width:100%;max-width:800px">
+            <div style="background:#fff;color:#222;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#555">お電話（通話無料）</span><span style="font-size:26px;font-weight:700">0120-686-232</span><span style="font-size:12px;color:#555">9:00〜19:00／火・水定休</span></div>
+            <a href="#" style="background:#fff;color:#222;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:4px;text-decoration:none;justify-content:center"><span style="font-size:13px;color:#555">24時間受付</span><span style="font-size:20px;font-weight:700">メールで無料買取査定</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="stage">
+      <p class="var">中（電話＋簡単な入力欄）</p>
+      <div style="border:2px solid #1f4e8c;border-radius:4px;padding:32px;display:flex;flex-wrap:wrap;gap:32px;align-items:center">
+        <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:8px"><h2 style="margin:0;font-size:24px">無料査定のご依頼</h2><p style="margin:0;font-size:15px;color:#444">査定は無料・秘密厳守。査定結果は最短即日でお伝えします。<br>お電話でのご相談だけでも大歓迎です。</p><span style="font-size:26px;font-weight:700">0120-686-232</span></div>
+        <form style="flex:1 1 360px;display:flex;flex-direction:column;gap:12px" onsubmit="return false">
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:13px">物件種別<select class="inp"><option>一戸建て</option><option>マンション</option><option>土地</option></select></label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:13px">物件所在地<input class="inp" type="text" placeholder="春日井市〇〇町"></label>
+          <a href="#" class="btn btn-p" style="min-height:52px;font-size:16px">次へ（査定フォームへ）</a>
+        </form>
+      </div>
+      <p class="var">小（横長の帯）</p>
+      <div style="border:2px solid #1f4e8c;border-radius:4px;padding:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+        <div><strong style="font-size:17px">あなたの不動産も、まずは無料査定から</strong><p style="margin:4px 0 0;font-size:14px;color:#444">古い家・空き家、他社で断られた不動産もご相談ください。査定は無料・秘密厳守です。</p></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="#" class="btn btn-p">無料査定を依頼する</a><a href="#" class="btn btn-o">買取について見る</a></div>
+      </div>
+      <p class="var">小（グレー・控えめ）</p>
+      <div style="background:#f4f4f4;border-radius:4px;padding:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+        <div><strong style="font-size:16px">希望の物件が見つからない方へ</strong><p style="margin:4px 0 0;font-size:14px;color:#444">ご希望条件をお伺いし、未公開物件・新着物件をいち早くご紹介します。</p></div>
+        <a href="#" class="btn btn-p">希望条件を登録する</a>
+      </div>
+      <p class="var">サイドバー（<a href="#E-03">E-03</a> の中で使用）</p>
+      <div style="max-width:300px;border:2px solid #1f4e8c;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:8px"><strong style="font-size:15px">不動産の売却・買取のご相談</strong><span style="font-size:13px;color:#444">査定は無料・秘密厳守。他社で断られた不動産もご相談ください。</span><a href="#" class="btn btn-p">無料査定を依頼する</a></div>
+    </div>
+  </div>
+
+  <div class="part" id="C-20">
+    <div class="part-h"><span class="pid">C-20</span><h3 class="pname">注記</h3></div>
+    <div class="use">使うページ：すべて</div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>「※」の注記。特に「最短当日」の条件の注記は、<strong>読み飛ばされない程度に見える</strong>ようにしてください（先方のご要望）。</li></ul></div>
+    <div class="stage">
+      <p style="margin:0;font-size:13px;color:#555">※最短当日の現金化は、物件調査、売主様の本人確認、権利関係、必要書類、契約・登記・決済の準備など、所定の条件が整った場合に限ります。すべての物件で当日買取・当日入金を保証するものではありません。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ D -->
+<section class="grp" id="D">
+  <h2 class="grp-h">D. 物件<small>物件一覧・物件詳細・トップで使うパーツ</small></h2>
+
+  <div class="part" id="D-01">
+    <div class="part-h"><span class="pid">D-01</span><h3 class="pname">物件カード</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/01_top.html#pickup">トップ</a><a href="../wireframes/02_property-list.html">物件一覧</a><a href="../wireframes/03_property-detail.html">物件詳細（関連物件）</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>写真・種別・目印・価格・所在地・交通・面積・お気に入り。<strong>当社売主の物件</strong>は見た目で分かるように。</li>
+      <li>価格が「1億2,800万円」のように長いとき、所在地が長いときも崩れないように。マウスを乗せたときの見た目も。</li>
+      <li>「お気に入り」は付けるかどうか未定です（付ける場合のデザインをお願いします）。</li>
+    </ul></div>
+    <div class="stage gray">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px">
+        <a href="#" class="card" style="display:flex;flex-direction:column;text-decoration:none;color:#222;outline:2px dashed #888;outline-offset:-2px"><div class="ph" style="aspect-ratio:4/3;border:none;border-bottom:1px solid #c8c8c8;position:relative">物件写真<span style="position:absolute;top:8px;left:8px;font-size:12px;font-weight:700;padding:2px 10px;background:#fff;border:2px dashed #888">当社売主</span></div><div style="padding:16px;display:flex;flex-direction:column;gap:4px"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">土地</span><span class="tag">当社売主</span></div><div style="font-size:22px;font-weight:700;color:#b3261e">1,630万円</div><div style="font-size:14px">春日井市穴橋町2丁目</div><div style="font-size:13px;color:#555">JR中央本線 神領駅</div><div style="font-size:13px;color:#555">土地 121.75㎡</div><span style="font-size:13px;color:#1f4e8c;font-weight:700;margin-top:4px">♡ お気に入りに追加</span></div></a>
+        <a href="#" class="card" style="display:flex;flex-direction:column;text-decoration:none;color:#222"><div class="ph" style="aspect-ratio:4/3;border:none;border-bottom:1px solid #c8c8c8">物件写真</div><div style="padding:16px;display:flex;flex-direction:column;gap:4px"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">中古一戸建て</span><span class="tag">値下げ</span></div><div style="font-size:22px;font-weight:700;color:#b3261e">[0,000]万円</div><div style="font-size:14px">春日井市[町名]</div><div style="font-size:13px;color:#555">[最寄駅]</div><div style="font-size:13px;color:#555">[4LDK]</div><span style="font-size:13px;color:#1f4e8c;font-weight:700;margin-top:4px">♡ お気に入りに追加</span></div></a>
+        <a href="#" class="card" style="display:flex;flex-direction:column;text-decoration:none;color:#222"><div class="ph" style="aspect-ratio:4/3;border:none;border-bottom:1px solid #c8c8c8">物件写真</div><div style="padding:16px;display:flex;flex-direction:column;gap:4px"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">中古一戸建て</span><span class="tag">リフォーム済</span></div><div style="font-size:22px;font-weight:700;color:#b3261e">1億2,800万円</div><div style="font-size:14px">春日井市[長い町名の例]町字[〇〇]</div><div style="font-size:13px;color:#555">JR中央本線「[駅名]」駅 徒歩[00]分</div><div style="font-size:13px;color:#555">4LDK／土地 [000.00]㎡／建物 [000.00]㎡</div><span style="font-size:13px;color:#1f4e8c;font-weight:700;margin-top:4px">♡ お気に入りに追加</span></div></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="D-02">
+    <div class="part-h"><span class="pid">D-02</span><h3 class="pname">種別・絞り込み・件数・並び替え</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/02_property-list.html">物件一覧</a><a href="../wireframes/01_top.html#pickup">トップ</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>種別のタブ（件数付き）・目印での絞り込み・掲載件数・並び替え。スマホでの見せ方。</li></ul></div>
+    <div class="stage">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;padding-bottom:16px;border-bottom:1px solid #d0d0d0"><span class="btn btn-p">すべて（[38]）</span><a href="#" class="btn btn-o">新築一戸建て（[0]）</a><a href="#" class="btn btn-o">中古一戸建て（[0]）</a><a href="#" class="btn btn-o">中古マンション（[0]）</a><a href="#" class="btn btn-o">土地（[0]）</a><a href="#" class="btn btn-o">収益・事業用（[0]）</a></div>
+      <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:8px"><span class="btn btn-p" style="min-height:36px">すべて</span><span class="btn btn-o" style="min-height:36px">新着</span><span class="btn btn-o" style="min-height:36px">値下げ</span><span class="btn btn-o" style="min-height:36px">おすすめ</span><span class="btn btn-o" style="min-height:36px">当社売主</span></div>
+      <div style="margin-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #d0d0d0;padding-bottom:12px">
+        <span style="font-size:15px">掲載物件 <strong style="font-size:24px">[38]</strong> 件　1〜12件を表示</span>
+        <label style="display:flex;gap:8px;align-items:center;font-size:13px">並び替え<select class="inp" style="width:auto;min-height:40px"><option>新着順</option><option>価格の安い順</option><option>価格の高い順</option><option>面積の広い順</option></select></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="D-03">
+    <div class="part-h"><span class="pid">D-03</span><h3 class="pname">ページ送り</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/02_property-list.html">物件一覧</a><a href="../wireframes/06_news.html">お知らせ・実績</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>今のページ・ほかのページ・前へ／次へ・省略（…）。</li></ul></div>
+    <div class="stage">
+      <nav style="display:flex;justify-content:center;gap:8px"><a href="#" class="btn btn-o" style="padding:0 12px">← 前へ</a><span class="btn btn-p" style="min-width:44px;padding:0">1</span><a href="#" class="btn btn-o" style="min-width:44px;padding:0">2</a><a href="#" class="btn btn-o" style="min-width:44px;padding:0">3</a><span style="align-self:center">…</span><a href="#" class="btn btn-o" style="min-width:44px;padding:0">8</a><a href="#" class="btn btn-o" style="padding:0 12px">次へ →</a></nav>
+    </div>
+  </div>
+
+  <div class="part" id="D-04">
+    <div class="part-h"><span class="pid">D-04</span><h3 class="pname">物件名・価格（物件詳細の上部）</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/03_property-detail.html">物件詳細</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>目印・物件のキャッチ・所在地と交通・価格・物件番号。スマホでは価格を目立たせてください。</li></ul></div>
+    <div class="stage">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+        <div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">中古一戸建て</span><span class="tag">NEW</span><span class="tag">リフォーム済</span><span class="tag">駐車2台</span></div><h1 style="margin:0;font-size:28px;line-height:1.4">[物件キャッチ：南向き・陽当たり良好の4LDK]</h1><p style="margin:0;font-size:15px">春日井市[町名]　JR中央本線「[駅名]」駅 徒歩[00]分</p></div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end"><span style="font-size:13px;color:#555">価格</span><span style="font-size:40px;font-weight:700;color:#b3261e;line-height:1.1">[0,000]<span style="font-size:20px">万円</span></span><span style="font-size:13px;color:#555">物件番号：[00000]</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="D-05">
+    <div class="part-h"><span class="pid">D-05</span><h3 class="pname">写真ギャラリー</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/03_property-detail.html">物件詳細</a>（記事詳細の写真にも使う可能性あり）</div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>大きい写真＋小さい写真の一覧（6〜20枚）。選ばれている写真の見せ方、前後の矢印、写真の説明。スマホでは横にスワイプ。</li></ul></div>
+    <div class="stage">
+      <div class="ph" style="aspect-ratio:3/2;max-height:420px;width:100%;font-size:15px">メイン写真（外観）</div>
+      <div style="margin-top:8px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px"><div class="ph" style="aspect-ratio:1/1;font-size:11px;outline:3px solid #1f4e8c;outline-offset:-3px">外観</div><div class="ph" style="aspect-ratio:1/1;font-size:11px">LDK</div><div class="ph" style="aspect-ratio:1/1;font-size:11px">キッチン</div><div class="ph" style="aspect-ratio:1/1;font-size:11px">浴室</div><div class="ph" style="aspect-ratio:1/1;font-size:11px">洋室</div><div class="ph" style="aspect-ratio:1/1;font-size:11px">周辺</div></div>
+    </div>
+  </div>
+
+  <div class="part" id="D-06">
+    <div class="part-h"><span class="pid">D-06</span><h3 class="pname">主要スペック</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/03_property-detail.html">物件詳細</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>間取り・面積・築年月・駐車場など4〜6項目。土地の場合は項目が変わります（土地面積・用途地域・建ぺい率など）。</li></ul></div>
+    <div class="stage">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:#d0d0d0;border:1px solid #d0d0d0">
+        <div style="background:#fff;padding:16px"><div style="font-size:12px;color:#555">間取り</div><div style="font-size:18px;font-weight:700">[4LDK]</div></div><div style="background:#fff;padding:16px"><div style="font-size:12px;color:#555">土地面積</div><div style="font-size:18px;font-weight:700">[000.00]㎡</div></div><div style="background:#fff;padding:16px"><div style="font-size:12px;color:#555">建物面積</div><div style="font-size:18px;font-weight:700">[000.00]㎡</div></div><div style="background:#fff;padding:16px"><div style="font-size:12px;color:#555">築年月</div><div style="font-size:18px;font-weight:700">[0000]年[0]月</div></div><div style="background:#fff;padding:16px"><div style="font-size:12px;color:#555">駐車場</div><div style="font-size:18px;font-weight:700">[2]台</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="D-07">
+    <div class="part-h"><span class="pid">D-07</span><h3 class="pname">当社売主の物件（買取・再生の説明）</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/03_property-detail.html">物件詳細</a>（当社売主の物件だけに表示）</div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>当社が買い取って再生した物件であることを伝える枠。買取時と再生後の写真。仲介手数料がかからないことを目立たせてください。</li></ul></div>
+    <div class="stage">
+      <div style="border:2px solid #1f4e8c;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:12px">
+        <h2 class="h3" style="margin:0">当社が買い取り、再生した物件です</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="ph" style="height:160px">買取時の写真</div><div class="ph" style="height:160px">再生後の写真</div></div>
+        <p style="margin:0;font-size:14px">[再生の内容：例）建物を解体し、土地として販売]　当社が売主のため、仲介手数料はかかりません。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="D-08">
+    <div class="part-h"><span class="pid">D-08</span><h3 class="pname">月々の支払い目安</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/03_property-detail.html">物件詳細</a></div>
+    <div class="stage">
+      <div style="background:#f4f4f4;border-radius:4px;padding:24px;display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+        <div style="display:flex;flex-direction:column"><span style="font-size:13px;color:#555">借入額 [0,000]万円／35年／金利[0.0]%／ボーナス払いなし</span><span style="font-size:32px;font-weight:700">月々 約[0.0]万円</span></div>
+        <a href="#" class="btn btn-o">購入ガイド（資金計画・住宅ローン）</a>
+      </div>
+      <p style="margin:8px 0 0;font-size:12px;color:#555">※試算は目安です。実際の金利・返済額は金融機関の審査によります。</p>
+    </div>
+  </div>
+
+  <div class="part" id="D-09">
+    <div class="part-h"><span class="pid">D-09</span><h3 class="pname">物件の問い合わせボックス</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/03_property-detail.html">物件詳細</a>（PCでは右側に表示し、スクロールについてくる）</div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>見学予約・資料請求・お気に入り・電話・担当者。スマホでは <a href="#B-03">B-03</a> の固定ボタンに置き換えます。</li></ul></div>
+    <div class="stage gray">
+      <aside style="max-width:320px;background:#fff;border:2px solid #1f4e8c;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:12px">
+        <strong style="font-size:16px">この物件について問い合わせる</strong>
+        <a href="#" class="btn btn-p" style="min-height:56px;font-size:16px">見学を予約する</a>
+        <a href="#" class="btn btn-o" style="min-height:52px">資料請求・質問する</a>
+        <a href="#" class="btn btn-o">♡ お気に入りに追加</a>
+        <div style="border-top:1px solid #d0d0d0;padding-top:12px;display:flex;flex-direction:column"><span style="font-size:13px;color:#555">お電話でのお問い合わせ</span><span style="font-size:26px;font-weight:700">0120-686-232</span><span style="font-size:12px;color:#555">物件番号［00000］とお伝えください</span></div>
+        <div style="display:flex;gap:12px;align-items:center;border-top:1px solid #d0d0d0;padding-top:12px"><div class="ph" style="width:64px;height:64px;border-radius:50%;flex:0 0 64px;font-size:11px">担当者</div><div style="display:flex;flex-direction:column;font-size:13px"><span style="color:#555">担当</span><strong style="font-size:15px">[担当者名]</strong></div></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ E -->
+<section class="grp" id="E">
+  <h2 class="grp-h">E. 記事<small>お知らせ・取引実績・施工事例・不動産コラム</small></h2>
+
+  <div class="part" id="E-01">
+    <div class="part-h"><span class="pid">E-01</span><h3 class="pname">お知らせ一覧（簡易）</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/01_top.html#news">トップ</a></div>
+    <div class="stage">
+      <ul style="list-style:none;margin:0;padding:0;border-top:1px solid #d0d0d0">
+        <li style="border-bottom:1px solid #d0d0d0"><a href="#" style="display:flex;flex-wrap:wrap;gap:8px 24px;padding:16px 0;text-decoration:none;color:#222;align-items:center"><span style="font-size:13px;color:#555;width:96px">2026.10.09</span><span class="tag">取引実績</span><span style="font-size:15px;flex:1 1 300px">買い取りました　春日井市穴橋町 古家付き土地</span></a></li>
+        <li style="border-bottom:1px solid #d0d0d0"><a href="#" style="display:flex;flex-wrap:wrap;gap:8px 24px;padding:16px 0;text-decoration:none;color:#222;align-items:center"><span style="font-size:13px;color:#555;width:96px">2026.10.08</span><span class="tag">取引実績</span><span style="font-size:15px;flex:1 1 300px">買い取りました　春日井市牛山町 中古一戸建て</span></a></li>
+        <li style="border-bottom:1px solid #d0d0d0"><a href="#" style="display:flex;flex-wrap:wrap;gap:8px 24px;padding:16px 0;text-decoration:none;color:#222;align-items:center"><span style="font-size:13px;color:#555;width:96px">2026.09.01</span><span class="tag">不動産コラム</span><span style="font-size:15px;flex:1 1 300px">知らないと損する!? 住宅ローンの繰り上げ返済「メリットと落とし穴」</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="part" id="E-02">
+    <div class="part-h"><span class="pid">E-02</span><h3 class="pname">記事一覧（写真付き）・カテゴリの切り替え</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/06_news.html">お知らせ・実績</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>カテゴリの切り替え（すべて・お知らせ・取引実績・施工事例・不動産コラム）と、写真付きの一覧。写真がない記事のときの見え方も。</li></ul></div>
+    <div class="stage">
+      <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="btn btn-p" style="min-height:36px">すべて</span><span class="btn btn-o" style="min-height:36px">お知らせ</span><span class="btn btn-o" style="min-height:36px">取引実績</span><span class="btn btn-o" style="min-height:36px">施工事例</span><span class="btn btn-o" style="min-height:36px">不動産コラム</span></div>
+      <ul style="list-style:none;margin:24px 0 0;padding:0;border-top:1px solid #d0d0d0">
+        <li style="border-bottom:1px solid #d0d0d0"><a href="#" style="display:flex;flex-wrap:wrap;gap:16px 24px;padding:20px 0;text-decoration:none;color:#222;align-items:flex-start"><div class="ph" style="width:200px;height:130px;flex:0 0 200px">サムネイル</div><div style="flex:1 1 300px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:13px;color:#555">2026.10.09</span><span class="tag">取引実績</span></div><strong style="font-size:17px">買い取りました　春日井市穴橋町 古家付き土地</strong><span style="font-size:14px;color:#444">春日井市穴橋町の古家付き土地（約120㎡）を当社で買い取りました。</span></div></a></li>
+        <li style="border-bottom:1px solid #d0d0d0"><a href="#" style="display:flex;flex-wrap:wrap;gap:16px 24px;padding:20px 0;text-decoration:none;color:#222;align-items:flex-start"><div class="ph" style="width:200px;height:130px;flex:0 0 200px">写真がない記事<br>（代わりの画像）</div><div style="flex:1 1 300px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:13px;color:#555">[公開日]</span><span class="tag">お知らせ</span></div><strong style="font-size:17px">「ファルコン不動産」として新たにスタートしました</strong><span style="font-size:14px;color:#444">[本文の書き出し]</span></div></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="part" id="E-03">
+    <div class="part-h"><span class="pid">E-03</span><h3 class="pname">サイドバー</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/06_news.html">お知らせ・実績</a><a href="../wireframes/06_news-detail.html">記事詳細</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>カテゴリ・アーカイブ・問い合わせ。スマホでは本文の下に移ります。</li></ul></div>
+    <div class="stage">
+      <aside class="side" style="max-width:300px;display:flex;flex-direction:column;gap:32px">
+        <div><strong style="font-size:16px;display:block;border-bottom:2px solid #1f4e8c;padding-bottom:8px">カテゴリー</strong><a href="#"><span>お知らせ</span><span>([00])</span></a><a href="#"><span>取引実績</span><span>([00])</span></a><a href="#"><span>施工事例</span><span>([00])</span></a><a href="#"><span>不動産コラム</span><span>([00])</span></a></div>
+        <div><strong style="font-size:16px;display:block;border-bottom:2px solid #1f4e8c;padding-bottom:8px">アーカイブ</strong><a href="#"><span>2026年10月</span><span>([0])</span></a><a href="#"><span>2026年9月</span><span>([0])</span></a></div>
+        <div style="border:2px solid #1f4e8c;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:8px"><strong style="font-size:15px">不動産の売却・買取のご相談</strong><span style="font-size:13px;color:#444">査定は無料・秘密厳守。</span><a href="#" class="btn btn-p" style="color:#fff;justify-content:center;border-bottom:0">無料査定を依頼する</a></div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="part" id="E-04">
+    <div class="part-h"><span class="pid">E-04</span><h3 class="pname">記事本文のスタイル</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/06_news-detail.html">記事詳細</a>（お知らせ・取引実績・施工事例・不動産コラムで共通）</div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li><strong>大切なパーツです。</strong>公開後に、お客様の声・動画・スタッフ紹介・施工事例などを管理画面から記事として追加していく予定です。管理画面で書いた記事がきれいに見えるよう、下の要素すべてのスタイルをお願いします。</li>
+      <li>記事のタイトル・日付・カテゴリ、アイキャッチ画像、見出し（H2〜H4）、本文、太字、リンク、箇条書き・番号付きリスト、画像と説明文、表、引用、ボタン、区切り線、YouTube動画。</li>
+    </ul></div>
+    <div class="stage">
+      <article style="max-width:780px;display:flex;flex-direction:column;gap:20px">
+        <header style="display:flex;flex-direction:column;gap:8px;border-bottom:1px solid #d0d0d0;padding-bottom:16px"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:13px;color:#555">2026.10.09</span><span class="tag">取引実績</span></div><h1 style="margin:0;font-size:28px;line-height:1.5">買い取りました　春日井市穴橋町 古家付き土地</h1></header>
+        <div class="ph" style="aspect-ratio:16/9">アイキャッチ画像</div>
+        <p style="margin:0;font-size:15px">本文の段落です。春日井市穴橋町の古家付き土地（約120㎡）を当社で買い取りました。<strong>太字</strong>や<a href="#">本文中のリンク</a>も使います。</p>
+        <h2 style="margin:12px 0 0;font-size:22px;border-left:4px solid #1f4e8c;padding-left:12px">見出し2（記事の大見出し）</h2>
+        <h3 style="margin:0;font-size:18px">見出し3（小見出し）</h3>
+        <h4 style="margin:0;font-size:16px">見出し4</h4>
+        <ul style="margin:0;padding-left:20px;font-size:15px"><li>箇条書きの項目</li><li>箇条書きの項目</li></ul>
+        <ol style="margin:0;padding-left:20px;font-size:15px"><li>番号付きの項目</li><li>番号付きの項目</li></ol>
+        <figure style="margin:0"><div class="ph" style="height:240px">本文中の写真</div><figcaption style="font-size:12px;color:#555;margin-top:6px">写真の説明文</figcaption></figure>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><figure style="margin:0"><div class="ph" style="height:160px">施工前</div><figcaption style="font-size:12px;color:#555;margin-top:6px">施工前</figcaption></figure><figure style="margin:0"><div class="ph" style="height:160px">施工後</div><figcaption style="font-size:12px;color:#555;margin-top:6px">施工後</figcaption></figure></div>
+        <table class="tbl"><tbody><tr><th scope="row">所在地</th><td>春日井市穴橋町</td></tr><tr><th scope="row">種別</th><td>古家付き土地</td></tr><tr><th scope="row">お取引</th><td>当社買取</td></tr></tbody></table>
+        <blockquote style="margin:0;border-left:4px solid #d0d0d0;padding:8px 16px;color:#444;font-size:15px;background:#f9f9f9">引用（お客様の声など）：[「親身に相談に乗っていただき、安心して任せられました。」]</blockquote>
+        <hr style="border:0;border-top:1px solid #d0d0d0;margin:0;width:100%">
+        <div class="ph" style="aspect-ratio:16/9">YouTube動画（埋め込み）</div>
+        <div><a href="#" class="btn btn-p">本文中のボタン</a></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="part" id="E-05">
+    <div class="part-h"><span class="pid">E-05</span><h3 class="pname">前後の記事・一覧へ戻る</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/06_news-detail.html">記事詳細</a></div>
+    <div class="stage">
+      <nav style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px">
+        <a href="#" style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;text-decoration:none;color:#222;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#555">← 前の記事</span><span style="font-size:14px">買い取りました　春日井市牛山町 中古一戸建て</span></a>
+        <a href="#" style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;text-decoration:none;color:#222;display:flex;flex-direction:column;gap:4px;text-align:right"><span style="font-size:12px;color:#555">次の記事 →</span><span style="font-size:14px">【春日井市】不動産売却は今がチャンス？土地・中古戸建の売却について</span></a>
+      </nav>
+      <div style="text-align:center;margin-top:16px"><a href="#" class="btn btn-o" style="min-width:240px">お知らせ・実績の一覧へ</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ F -->
+<section class="grp" id="F">
+  <h2 class="grp-h">F. フォーム<small>お問い合わせ・無料査定・見積もり</small></h2>
+
+  <div class="part" id="F-01">
+    <div class="part-h"><span class="pid">F-01</span><h3 class="pname">連絡先カード</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/07_contact.html">お問い合わせ</a></div>
+    <div class="stage">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+        <div style="border:1px solid #d0d0d0;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#555">お電話（通話無料）</span><span style="font-size:26px;font-weight:700">0120-686-232</span><span style="font-size:12px;color:#555">9:00〜19:00／火・水定休</span></div>
+        <div style="border:1px solid #d0d0d0;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#555">ご来店</span><strong style="font-size:16px">春日井市篠木町7丁目34番地7</strong><a href="#" style="font-size:13px">アクセス・地図を見る →</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="F-02">
+    <div class="part-h"><span class="pid">F-02</span><h3 class="pname">入力の手順</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/07_contact.html">お問い合わせ</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>入力・確認・送信完了の3つ。それぞれの段階で「今どこか」が分かるように。</li></ul></div>
+    <div class="stage">
+      <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;font-size:14px;text-align:center;max-width:720px"><li style="background:#1f4e8c;color:#fff;padding:10px;font-weight:700">1. 入力</li><li style="background:#e4e4e4;padding:10px">2. 確認</li><li style="background:#e4e4e4;padding:10px">3. 送信完了</li></ol>
+    </div>
+  </div>
+
+  <div class="part" id="F-03">
+    <div class="part-h"><span class="pid">F-03</span><h3 class="pname">入力項目</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/07_contact.html">お問い合わせ</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>1行の入力欄・選択（プルダウン）・複数行の入力欄・ラジオボタン・チェックボックス・必須／任意。</li>
+      <li>状態：ふだん／入力中（選ばれているとき）／<strong>エラー</strong>（メッセージ付き）。</li>
+      <li>スマホでは項目名が上、入力欄が下。</li>
+    </ul></div>
+    <div class="stage">
+      <div style="max-width:960px">
+        <div class="row"><div class="lbl">お問い合わせ種別<span class="req">必須</span></div><div class="fld"><label class="radio"><input type="radio" name="k" checked>売却査定を依頼したい</label><label class="radio"><input type="radio" name="k">物件について問い合わせたい（物件番号：<input type="text" class="inp" style="width:100px;min-height:36px">）</label><label class="radio"><input type="radio" name="k">解体工事の見積もりを依頼したい</label></div></div>
+        <div class="row"><label class="lbl">お名前<span class="req">必須</span></label><div class="fld"><input class="inp" type="text" placeholder="春日井 太郎"></div></div>
+        <div class="row"><label class="lbl">電話番号<span class="req">必須</span></label><div class="fld"><input class="inp" type="tel" value="090-0000" style="border:2px solid #b3261e;background:#fff5f5"><span style="font-size:13px;color:#b3261e;font-weight:700">電話番号を正しく入力してください（エラーのとき）</span></div></div>
+        <div class="row"><label class="lbl">メールアドレス<span class="req">必須</span></label><div class="fld"><input class="inp" type="email" value="example@mail.com" style="border:2px solid #1f4e8c"><span style="font-size:12px;color:#555">（入力中のとき）</span></div></div>
+        <div class="row"><label class="lbl">ご希望の連絡方法<span class="opt">任意</span></label><div class="fld"><select class="inp"><option>どちらでも</option><option>電話</option><option>メール</option></select></div></div>
+        <div class="row"><label class="lbl">ご相談内容<span class="opt">任意</span></label><div class="fld"><textarea class="inp" rows="5" style="padding:12px;min-height:140px" placeholder="ご質問・ご要望などご自由にお書きください"></textarea></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="F-04">
+    <div class="part-h"><span class="pid">F-04</span><h3 class="pname">種別で切り替わる項目</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/07_contact.html">お問い合わせ</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>選んだ種別によって表示される項目のまとまり（売却査定なら物件情報、予約なら希望日時）。ほかの項目と区別できるように。</li></ul></div>
+    <div class="stage">
+      <div style="max-width:960px;background:#f4f4f4;border-radius:4px;padding:8px 20px">
+        <p style="margin:12px 0 0;font-weight:700;font-size:15px;color:#1f4e8c">売却査定の場合（物件情報）</p>
+        <div class="row"><label class="lbl">物件種別<span class="req">必須</span></label><div class="fld"><select class="inp"><option>一戸建て</option><option>マンション</option><option>土地</option></select></div></div>
+        <div class="row" style="border-bottom:0"><div class="lbl">査定方法<span class="req">必須</span></div><div class="fld" style="flex-direction:row;flex-wrap:wrap;gap:4px 24px"><label class="radio"><input type="radio" name="m" checked>机上査定（データから算出）</label><label class="radio"><input type="radio" name="m">訪問査定（現地を確認）</label></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="F-05">
+    <div class="part-h"><span class="pid">F-05</span><h3 class="pname">同意・送信</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/07_contact.html">お問い合わせ</a></div>
+    <div class="stage">
+      <div style="max-width:960px;display:flex;flex-direction:column;align-items:center;gap:16px">
+        <div style="border:1px solid #d0d0d0;height:100px;width:100%;overflow:auto;padding:12px;font-size:12px;color:#444;box-sizing:border-box">株式会社ファルコン（ファルコン不動産）は、お預かりした個人情報を、お問い合わせへの回答、査定、物件情報のご案内、売買のお手続きのために利用します。法令に基づく場合を除き、ご本人の同意なく第三者に提供することはありません。詳しくは<a href="#">プライバシーポリシー</a>をご覧ください。</div>
+        <label class="radio"><input type="checkbox">プライバシーポリシーに同意する</label>
+        <a href="#" class="btn btn-p" style="min-width:320px;min-height:60px;font-size:17px">入力内容を確認する</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="F-06">
+    <div class="part-h"><span class="pid">F-06</span><h3 class="pname">確認・送信完了</h3></div>
+    <div class="use">使うページ：お問い合わせ（確認画面・完了画面）</div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>確認画面（入力した内容の一覧＋「戻る」「送信する」）と、完了画面（お礼・この後の流れ・電話番号・トップへ戻る）。</li></ul></div>
+    <div class="stage" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:24px">
+      <div><p class="var">確認画面</p>
+        <table class="tbl"><tbody><tr><th scope="row" style="width:40%">お問い合わせ種別</th><td>売却査定を依頼したい</td></tr><tr><th scope="row">お名前</th><td>春日井 太郎</td></tr><tr><th scope="row">電話番号</th><td>090-0000-0000</td></tr></tbody></table>
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:16px"><a href="#" class="btn btn-o">入力画面に戻る</a><a href="#" class="btn btn-p" style="min-width:200px">送信する</a></div>
+      </div>
+      <div><p class="var">完了画面</p>
+        <div style="border:1px solid #d0d0d0;border-radius:4px;padding:32px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center">
+          <strong style="font-size:20px">お問い合わせありがとうございました</strong>
+          <p style="margin:0;font-size:14px;color:#444">内容を確認し、[2営業日以内]に担当者からご連絡します。<br>お急ぎの場合はお電話ください。</p>
+          <span style="font-size:22px;font-weight:700">0120-686-232</span>
+          <a href="#" class="btn btn-o">トップへ戻る</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ G -->
+<section class="grp" id="G">
+  <h2 class="grp-h">G. その他</h2>
+
+  <div class="part" id="G-01">
+    <div class="part-h"><span class="pid">G-01</span><h3 class="pname">地図</h3></div>
+    <div class="use">使うページ：<a href="../wireframes/05_company.html#access">会社案内（アクセス）</a><a href="../wireframes/03_property-detail.html">物件詳細（周辺環境）</a><a href="../wireframes/01_top.html#area">トップ（対応エリア）</a></div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul><li>Googleマップの埋め込み枠と、横に並べる住所・アクセスの説明。トップの対応エリアは地図のイラストにするかもご提案ください。</li></ul></div>
+    <div class="stage">
+      <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+        <div class="ph" style="flex:2 1 420px;height:300px">Googleマップ</div>
+        <div style="flex:1 1 280px;display:flex;flex-direction:column;gap:6px;font-size:14px"><strong style="font-size:16px">ファルコン不動産</strong><span>〒486-0851 愛知県春日井市篠木町7丁目34番地7</span><span>[最寄り駅からのアクセス]</span><span>駐車場 14台</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="part" id="G-02">
+    <div class="part-h"><span class="pid">G-02</span><h3 class="pname">今後追加するパーツ（公開後）</h3></div>
+    <div class="use">使うページ：未定（公開後に追加）</div>
+    <div class="ask"><strong>デザインしてほしいこと</strong><ul>
+      <li>公開時には使いませんが、公開後に追加する予定のパーツです。<strong>見た目の方向性だけ</strong>ご用意いただけると、後からこちらで追加するときに統一できます。</li>
+    </ul></div>
+    <div class="stage">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px">
+        <div style="border:1px solid #d0d0d0;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:8px"><strong>お客様の声カード</strong><div class="ph" style="height:80px">写真またはイラスト</div><span style="font-size:13px;color:#444">[ご感想の文]</span><span style="font-size:12px;color:#555">[春日井市 〇〇様／売却]</span></div>
+        <div style="border:1px solid #d0d0d0;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:8px"><strong>スタッフ紹介カード</strong><div class="ph" style="height:120px">スタッフ写真</div><span style="font-size:13px">[名前]／[資格]</span><span style="font-size:12px;color:#555">[ひとこと]</span></div>
+        <div style="border:1px solid #d0d0d0;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:8px"><strong>動画</strong><div class="ph" style="aspect-ratio:16/9">YouTube動画</div><span style="font-size:13px">[動画のタイトル]</span></div>
+        <div style="border:1px solid #d0d0d0;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:8px"><strong>LINEのボタン・帯</strong><span class="btn btn-o">LINEで相談する</span><span style="font-size:12px;color:#555">問い合わせの帯（C-19）・スマホの固定ボタン（B-03）に追加</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 対応表 -->
+<section class="grp" id="map">
+  <h2 class="grp-h">ページとパーツの対応表<small>どのページにどのパーツを使うか</small></h2>
+  <p style="margin:16px 0 0;font-size:14px;color:#444">ヘッダー・フッター・固定ボタン・ボタン・タグ・注記（A・B-01〜04・C-20）は全ページ共通のため省略しています。</p>
+  <div style="overflow-x:auto;margin-top:16px">
+    <table class="tbl map">
+      <thead><tr><th>ページ</th><th>使うパーツ</th></tr></thead>
+      <tbody>
+        <tr><th><a href="../wireframes/01_top.html">トップ</a></th><td>C-02 お悩みカード／C-04 画像付きカード（解体・リフォーム）／C-08 あいさつ（小さい帯）／C-09 数字／C-10 吹き出し・タグ並び／C-18 買取時・販売中カード／C-19 問い合わせの帯（大）／D-01 物件カード／D-02 絞り込み／E-01 お知らせ一覧／G-01 地図（対応エリア）　※ほかにトップだけの部分（メインビジュアル・訴求文）あり</td></tr>
+        <tr><th><a href="../wireframes/02_property-list.html">物件一覧</a></th><td>B-05 ページタイトル（画像なし）／D-02 種別・絞り込み・並び替え／D-01 物件カード／D-03 ページ送り／C-19 問い合わせの帯（小・グレー）／C-14 流れ B／C-05 箇条書きボックス</td></tr>
+        <tr><th><a href="../wireframes/03_property-detail.html">物件詳細</a></th><td>D-04 物件名・価格／D-05 写真ギャラリー／D-06 主要スペック／D-07 当社売主の物件／C-12 データの表（4列）／D-08 月々の支払い目安／D-09 問い合わせボックス／G-01 地図／D-01 物件カード（関連物件）</td></tr>
+        <tr><th><a href="../wireframes/04_sell-purchase.html">売却・買取</a></th><td>B-05 ページタイトル（画像あり）／B-06 ページ内メニュー／C-01 お悩みリスト／C-11 比較表／C-06 強調ボックス・補足ボックス／C-05 箇条書きボックス／C-04 画像付きカード／C-14 流れ A・B・C／C-17 解決事例カード／C-16 診断／C-07 写真＋文章（費用）／C-15 よくある質問／C-19 問い合わせの帯（中）</td></tr>
+        <tr><th><a href="../wireframes/05_company.html">会社案内</a></th><td>B-05 ページタイトル（画像なし）／B-06 ページ内メニュー／C-07 写真＋文章（選ばれる理由）／C-08 あいさつ（全文）／C-12 データの表（2列）／G-01 地図</td></tr>
+        <tr><th><a href="../wireframes/06_news.html">お知らせ・実績</a></th><td>B-05 ページタイトル（画像なし）／E-02 記事一覧・カテゴリ／D-03 ページ送り／E-03 サイドバー</td></tr>
+        <tr><th><a href="../wireframes/06_news-detail.html">記事詳細</a></th><td>E-04 記事本文のスタイル／C-12 データの表（2列）／C-19 問い合わせの帯（小）／E-05 前後の記事／E-03 サイドバー</td></tr>
+        <tr><th><a href="../wireframes/07_contact.html">お問い合わせ</a></th><td>B-05 ページタイトル（画像なし）／F-01 連絡先カード／F-02 入力の手順／F-03 入力項目／F-04 種別で切り替わる項目／F-05 同意・送信／F-06 確認・送信完了</td></tr>
+        <tr><th><a href="../wireframes/08_privacy.html">プライバシーポリシー</a></th><td>B-05 ページタイトル（画像なし）／E-04 記事本文のスタイル（見出し・本文・リスト）</td></tr>
+        <tr><th><a href="../wireframes/09_demolition.html">解体工事</a></th><td>B-05 ページタイトル（画像あり・ボタン付き）／B-06 ページ内メニュー／C-01 お悩みリスト／C-04 画像付きカード／C-03 特長カード／C-13 料金表／C-18 施工前・施工後カード／C-14 流れ A／C-15 よくある質問／C-19 問い合わせの帯</td></tr>
+        <tr><th><a href="../wireframes/10_reform.html">リフォーム</a></th><td>解体工事と同じ構成</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<p style="margin:80px 0 40px;font-size:12px;color:#555;text-align:center">ファルコン不動産　共通パーツ集（ワイヤーフレーム）</p>
+</main>
+
+<a href="#top" class="totop">↑ 目次へ</a>
+
+</body>
+</html>
