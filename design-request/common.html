@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共通ページ（ダミー記事）｜ファルコン不動産</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ワイヤーフレームと同じ仮の見た目。色・大きさ・角の丸みはすべて仮です */
+body{margin:0;font-family:'Noto Sans JP',sans-serif;color:#222;background:#fff;line-height:1.7}
+a{color:#1f4e8c}a:hover{color:#163a69}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.ph{background:#e4e4e4;border:1px solid #c8c8c8;display:flex;align-items:center;justify-content:center;color:#555;font-size:13px;box-sizing:border-box;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:4px;font-weight:700;text-decoration:none;font-size:14px;box-sizing:border-box;font-family:inherit;cursor:pointer}
+.btn-p{background:#1f4e8c;color:#fff;border:1px solid #1f4e8c}.btn-p:hover{background:#163a69;color:#fff}
+.btn-o{border:1px solid #1f4e8c;color:#1f4e8c;background:#fff}
+.btn-l{min-height:64px;padding:0 40px;font-size:18px}
+.btn-s{min-height:36px;padding:0 14px}
+.tag{font-size:11px;border:1px solid #888;padding:0 6px;border-radius:2px;color:#333;display:inline-block}
+.req{background:#b3261e;color:#fff;font-size:11px;padding:0 6px;border-radius:2px;font-weight:700}
+.opt{background:#6b6b6b;color:#fff;font-size:11px;padding:0 6px;border-radius:2px;font-weight:700}
+.inp{min-height:48px;padding:0 12px;border:1px solid #9a9a9a;border-radius:4px;font-size:15px;box-sizing:border-box;width:100%;font-family:inherit;background:#fff}
+.memo{background:#fff8d6;border:1px dashed #c9a800;padding:12px 16px;font-size:13px;color:#5c4a00}
+.memo ul{margin:4px 0 0;padding-left:18px}
+/* 見出し（売却・買取と同じものを使う。このページでは仮） */
+.eyebrow{font-size:12px;letter-spacing:.15em;color:#5a5a5a;font-weight:700;margin:0}
+.h2{font-size:28px;line-height:1.4;margin:4px 0 24px}
+
+/* ページの枠 */
+.hd{border-bottom:1px solid #d0d0d0}
+.hd .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.pagetitle{background:#ededed;padding:40px 0}
+.layout{display:flex;flex-wrap:wrap;gap:48px;padding-top:48px;padding-bottom:72px;align-items:flex-start}
+.layout>main{flex:1 1 640px;min-width:0}
+.layout>aside{flex:0 1 300px}
+.sec{padding:72px 0}
+.alt{background:#f4f4f4}
+.divider{background:#2b2b2b;color:#fff;font-size:13px;padding:10px 0}
+.ft{background:#2b2b2b;color:#e8e8e8;padding:40px 0;font-size:13px}
+
+/* 記事本文（ブロックエディターで入力する部分） */
+.entry>*{margin:0}
+.entry>*+*{margin-top:24px}
+.entry h1{font-size:28px;line-height:1.5}
+.entry h4{font-size:17px;margin-top:32px}
+.entry p,.entry ol{font-size:15px}
+.entry ol{padding-left:22px}
+.entry li+li{margin-top:4px}
+.entry figcaption{font-size:12px;color:#555;margin-top:6px}
+.entry .gallery{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.entry .gallery figure{margin:0}
+.entry blockquote{border-left:4px solid #d0d0d0;padding:12px 20px;color:#444;background:#f9f9f9}
+.entry blockquote cite{display:block;font-size:13px;font-style:normal;color:#555;margin-top:6px}
+.entry hr{border:0;border-top:1px solid #d0d0d0}
+
+/* 画像と文章の横並び */
+.mt{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.mt>.ph{flex:1 1 400px;height:300px}
+.mt>div{flex:1 1 440px;display:flex;flex-direction:column;gap:12px}
+.mt>div>*{margin:0}
+.mt.rev{flex-direction:row-reverse;flex-wrap:wrap-reverse}
+.mt .num{font-size:40px;font-weight:700;color:#1f4e8c;line-height:1}
+.mt+.mt{margin-top:56px}
+/* 表（見出しが左） */
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:#fff}
+.tbl th,.tbl td{border:1px solid #d0d0d0;padding:16px 20px;text-align:left;vertical-align:top}
+.tbl th{background:#f4f4f4;width:22%;font-weight:700}
+/* 横長の囲み */
+.hbox{border-radius:4px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;background:#fff}
+.hbox>div:first-child{flex:1 1 440px}
+.hbox strong{font-size:18px}
+.hbox p{margin:4px 0 0;font-size:14px;color:#444}
+.hbox.line{border:1px solid #d0d0d0}
+.hbox.strong{border:2px solid #1f4e8c}
+.hbox.gray{background:#f4f4f4}
+.hbox+.hbox{margin-top:16px}
+/* フォーム */
+.row{display:flex;flex-wrap:wrap;gap:8px 24px;padding:18px 0;border-bottom:1px solid #e0e0e0}
+.row>.l{flex:0 0 220px;font-weight:700;display:flex;gap:8px;align-items:center;font-size:15px}
+.row>.f{flex:1 1 360px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+/* サイドバー */
+.side h2{font-size:16px;margin:0;border-bottom:2px solid #1f4e8c;padding-bottom:6px}
+.side a.it{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #e0e0e0;color:#222;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- ヘッダー（トップで決めたものを使います） -->
+<header class="hd">
+  <div class="wrap">
+    <span style="display:flex;align-items:center;gap:12px"><span style="width:44px;height:44px;border:2px dashed #888;display:flex;align-items:center;justify-content:center;font-size:10px;color:#555">LOGO</span><span style="display:flex;flex-direction:column;line-height:1.3"><span style="font-size:12px;font-weight:700;color:#1f4e8c">春日井市で不動産を売るなら</span><strong style="font-size:18px">ファルコン不動産</strong></span></span>
+    <span style="font-size:13px;color:#555">（ヘッダー・フッターはトップのデザインを使います）</span>
+  </div>
+</header>
+
+<!-- ページタイトル（画像なし） -->
+<section class="pagetitle">
+  <div class="wrap">
+    <p style="margin:0 0 8px;font-size:12px;color:#555"><a href="#">トップ</a> ＞ <a href="#">お知らせ・実績</a> ＞ 共通ページ（ダミー記事）</p>
+    <p style="margin:0;font-size:32px;font-weight:700;line-height:1.4">こちらはページタイトル（画像なし）です</p>
+    <p style="margin:4px 0 0;font-size:14px;color:#444">こちらはページタイトルの説明文です。会社案内・お問い合わせ・物件一覧・お知らせなど、画像のないページタイトルで使います。</p>
+  </div>
+</section>
+
+<div class="wrap" style="padding-top:32px">
+  <div class="memo"><strong>このページについて</strong>
+    <ul>
+      <li>トップ・売却・買取・物件詳細に<strong>出てこないものだけ</strong>を集めたページです。見出し（H2・H3）・箇条書き・チェック付きのリスト・表（見出しが上）・囲み・カード・流れ・よくある質問・ボタンなどは、売却・買取ほか3ページのデザインをそのまま使います。</li>
+      <li>上半分は、サイドバーのあるページ（お知らせの記事・一覧）です。下半分は、サイドバーのない全幅のページ（会社案内・お問い合わせなど）で使うものです。</li>
+      <li>文章はすべて仮のものです。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================================================
+     上半分：サイドバーのあるページ（お知らせの記事・一覧）
+     ============================================================ -->
+<div class="wrap layout">
+
+<main>
+  <article class="entry">
+    <div style="display:flex;gap:12px;align-items:center"><time style="font-size:13px;color:#555">2026.12.14</time><span class="tag">お知らせ</span></div>
+    <h1 style="margin-top:8px">こちらは記事のタイトルです。春日井市の不動産売却に関するダミーの記事</h1>
+
+    <div class="ph" style="aspect-ratio:16/9">アイキャッチ画像</div>
+
+    <p>こちらは記事の本文（Pタグ）です。管理画面で書いた文章がここに入ります。ファルコン不動産では、春日井市を中心に不動産の売却・買取のご相談を承っています。<a href="#">こちらは本文中のリンク（Aタグ）です</a>。文章の中で<strong>強調したい言葉は太字（Bタグ・strongタグ）</strong>にします。</p>
+
+    <p>こちらは2つ目の段落です。記事の本文は、読みやすい行の長さと、段落の間の余白を決めてください。ダミーの文章です。ダミーの文章です。ダミーの文章です。</p>
+
+    <h4>こちらはH4見出しです（H2・H3は売却・買取と同じ）</h4>
+    <p>こちらはH4の下の本文です。ダミーの文章です。</p>
+
+    <ol>
+      <li>こちらは番号付きリスト（OLタグ）の項目です</li>
+      <li>こちらは番号付きリストの項目です。長い場合は、このように2行目に折り返します。ダミーの文章です。</li>
+      <li>こちらは番号付きリストの項目です</li>
+    </ol>
+
+    <figure><div class="ph" style="height:340px">本文中の画像</div><figcaption>こちらは画像の説明文（キャプション）です。</figcaption></figure>
+
+    <div class="gallery" style="grid-template-columns:1fr 1fr">
+      <figure><div class="ph" style="height:220px">施工前</div><figcaption>こちらは2枚並べた画像の説明文です（施工前）</figcaption></figure>
+      <figure><div class="ph" style="height:220px">施工後</div><figcaption>施工後</figcaption></figure>
+    </div>
+
+    <div class="gallery">
+      <figure><div class="ph" style="height:150px">画像</div></figure>
+      <figure><div class="ph" style="height:150px">画像</div></figure>
+      <figure><div class="ph" style="height:150px">画像</div></figure>
+    </div>
+
+    <blockquote>こちらは引用です。お客様の声などに使います。「親身に相談に乗っていただき、安心して任せられました。」<cite>[春日井市 〇〇様／売却]</cite></blockquote>
+
+    <hr>
+
+    <div class="ph" style="aspect-ratio:16/9">YouTube動画（埋め込み）</div>
+  </article>
+
+  <!-- 前後の記事 -->
+  <nav style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:56px;border-top:1px solid #d0d0d0;padding-top:32px">
+    <a href="#" style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;text-decoration:none;color:#222;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#555">← 前の記事</span><span style="font-size:14px">こちらは前の記事のタイトルです</span></a>
+    <a href="#" style="border:1px solid #d0d0d0;border-radius:4px;padding:16px;text-decoration:none;color:#222;display:flex;flex-direction:column;gap:4px;text-align:right"><span style="font-size:12px;color:#555">次の記事 →</span><span style="font-size:14px">こちらは次の記事のタイトルです</span></a>
+  </nav>
+  <p style="text-align:center;margin:24px 0 0"><a href="#" class="btn btn-o" style="min-width:240px">お知らせ・実績の一覧へ</a></p>
+
+  <!-- 記事の一覧（お知らせ・実績の一覧ページ） -->
+  <div style="margin-top:72px">
+    <p class="eyebrow">ARCHIVE</p>
+    <p class="h2" style="font-weight:700">こちらは記事の一覧です（お知らせ・実績の一覧ページ）</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="btn btn-p btn-s">すべて</span><span class="btn btn-o btn-s">お知らせ</span><span class="btn btn-o btn-s">取引実績</span><span class="btn btn-o btn-s">施工事例</span><span class="btn btn-o btn-s">不動産コラム</span></div>
+    <div style="margin-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:14px;border-bottom:1px solid #d0d0d0;padding-bottom:12px"><span>こちらは件数です <strong style="font-size:22px">[38]</strong> 件　1〜10件を表示</span><label style="display:flex;gap:8px;align-items:center">並び替え<select class="inp" style="width:auto;min-height:40px"><option>新着順</option><option>古い順</option></select></label></div>
+    <ul style="list-style:none;margin:0;padding:0">
+      <li style="border-bottom:1px solid #d0d0d0"><a href="#" style="display:flex;flex-wrap:wrap;gap:12px 24px;padding:20px 0;text-decoration:none;color:#222"><div class="ph" style="width:200px;height:130px;flex:0 0 200px">サムネイル</div><div style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:13px;color:#555">2026.12.14</span><span class="tag">取引実績</span></div><strong style="font-size:17px">こちらは記事のタイトルです</strong><span style="font-size:14px;color:#444">こちらは本文の書き出しです。記事の最初の文章が2行ほど入ります。</span></div></a></li>
+      <li style="border-bottom:1px solid #d0d0d0"><a href="#" style="display:flex;flex-wrap:wrap;gap:12px 24px;padding:20px 0;text-decoration:none;color:#222"><div class="ph" style="width:200px;height:130px;flex:0 0 200px">写真がない記事の<br>代わりの画像</div><div style="flex:1 1 260px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:13px;color:#555">2026.12.01</span><span class="tag">お知らせ</span></div><strong style="font-size:17px">こちらは写真のない記事のタイトルです</strong><span style="font-size:14px;color:#444">こちらは本文の書き出しです。</span></div></a></li>
+    </ul>
+    <nav style="margin-top:32px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap"><a href="#" class="btn btn-o btn-s">← 前へ</a><span class="btn btn-p btn-s">1</span><a href="#" class="btn btn-o btn-s">2</a><a href="#" class="btn btn-o btn-s">3</a><span style="align-self:center">…</span><a href="#" class="btn btn-o btn-s">8</a><a href="#" class="btn btn-o btn-s">次へ →</a></nav>
+  </div>
+</main>
+
+<!-- サイドバー -->
+<aside class="side" style="display:flex;flex-direction:column;gap:32px">
+  <div><h2>カテゴリー</h2><a href="#" class="it"><span>お知らせ</span><span>([00])</span></a><a href="#" class="it"><span>取引実績</span><span>([00])</span></a><a href="#" class="it"><span>施工事例</span><span>([00])</span></a><a href="#" class="it"><span>不動産コラム</span><span>([00])</span></a></div>
+  <div><h2>アーカイブ</h2><a href="#" class="it"><span>2026年12月</span><span>([0])</span></a><a href="#" class="it"><span>2026年11月</span><span>([0])</span></a></div>
+  <div style="border:2px solid #1f4e8c;border-radius:4px;padding:20px;display:flex;flex-direction:column;gap:8px"><strong style="font-size:15px">不動産の売却・買取のご相談</strong><span style="font-size:13px;color:#444">査定は無料・秘密厳守。</span><a href="#" class="btn btn-p">無料査定を依頼する</a></div>
+</aside>
+
+</div>
+
+<!-- ============================================================
+     下半分：サイドバーのないページ（全幅）
+     ============================================================ -->
+<div class="divider"><div class="wrap">ここから下は、サイドバーのないページ（会社案内・お問い合わせ・解体工事など）で使うものです（全幅）</div></div>
+
+<!-- 画像と文章の横並び -->
+<section class="sec">
+  <div class="wrap">
+    <p class="eyebrow">IMAGE &amp; TEXT</p>
+    <h2 class="h2">こちらは画像と文章の横並びです</h2>
+
+    <div class="mt">
+      <div class="ph">画像（左）</div>
+      <div>
+        <span class="num">01</span>
+        <h3 style="font-size:22px;line-height:1.4">こちらは番号付き・画像が左の形です</h3>
+        <p style="font-size:15px">こちらは画像の横の本文です。会社案内の「選ばれる理由」などで、左右を入れ替えながら3つほど並べます。ダミーの文章です。ダミーの文章です。ダミーの文章です。</p>
+      </div>
+    </div>
+
+    <div class="mt rev">
+      <div class="ph">画像（右）</div>
+      <div>
+        <span class="num">02</span>
+        <h3 style="font-size:22px;line-height:1.4">こちらは番号付き・画像が右の形です</h3>
+        <p style="font-size:15px">こちらは本文です。スマホでは画像が上、文章が下になります。ダミーの文章です。ダミーの文章です。</p>
+        <p><a href="#" style="font-weight:700;font-size:14px">こちらはリンクです →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <div class="mt">
+      <div class="ph" style="height:420px">人物の写真</div>
+      <div>
+        <p class="eyebrow">MESSAGE</p>
+        <h2 class="h2" style="margin:0">こちらは番号なし・見出しと長い本文の形です（事業責任者あいさつ）</h2>
+        <p style="font-size:15px">こちらは本文です。長い文章が何段落か続きます。ダミーの文章です。ダミーの文章です。ダミーの文章です。ダミーの文章です。ダミーの文章です。</p>
+        <p style="font-size:15px">こちらは2つ目の段落です。ダミーの文章です。ダミーの文章です。</p>
+        <p style="font-size:15px;text-align:right">こちらは署名です　<strong>ファルコン不動産 事業責任者　五十君 秦之介</strong></p>
+        <table class="tbl" style="font-size:14px"><tbody><tr><th style="width:96px">経歴</th><td>こちらは横並びの中に入れた表です</td></tr><tr><th>ひとこと</th><td>こちらは内容です</td></tr></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 表（見出しが左） -->
+<section class="sec">
+  <div class="wrap">
+    <p class="eyebrow">TABLE</p>
+    <h2 class="h2">こちらは見出しが左の表です（会社概要など）</h2>
+    <table class="tbl">
+      <tbody>
+        <tr><th>こちらは項目名です</th><td>こちらは内容です</td></tr>
+        <tr><th>会社名</th><td>株式会社ファルコン</td></tr>
+        <tr><th>所在地</th><td>〒486-0851 愛知県春日井市篠木町7丁目34番地7</td></tr>
+        <tr><th>複数行の内容</th><td>こちらは1行目です<br>こちらは2行目です<br>こちらは3行目です</td></tr>
+        <tr><th>長い内容</th><td>こちらは長い内容の例です。表の中の文章が長くなったときに、このように折り返します。ダミーの文章です。ダミーの文章です。ダミーの文章です。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 横長の囲み・大きいボタン -->
+<section class="sec alt">
+  <div class="wrap">
+    <p class="eyebrow">BOX &amp; BUTTON</p>
+    <h2 class="h2">こちらは横長の囲み（文章＋ボタン）です</h2>
+    <div class="hbox strong">
+      <div><strong>こちらは強調の横長の囲みです（記事の最後の査定のご案内など）</strong><p>こちらは本文です。査定は無料・秘密厳守です。</p></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px"><a href="#" class="btn btn-p">無料査定を依頼する</a><a href="#" class="btn btn-o">買取について見る</a></div>
+    </div>
+    <div class="hbox line">
+      <div><strong>こちらは線の横長の囲みです（ほかのページへのご案内など）</strong><p>こちらは本文です。</p></div>
+      <a href="#" class="btn btn-o">こちらはボタンです</a>
+    </div>
+    <div class="hbox gray">
+      <div><strong>こちらはグレーの横長の囲みです（採用・希望条件の登録など）</strong><p>こちらは本文です。</p></div>
+      <a href="#" class="btn btn-p">こちらはボタンです</a>
+    </div>
+
+    <h3 style="font-size:20px;margin:56px 0 16px">こちらは大きいボタンと電話番号です（解体工事・リフォームの見積もり）</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><a href="#" class="btn btn-p btn-l">無料見積もりを依頼する</a><span style="font-size:24px;font-weight:700">0120-686-232</span></div>
+  </div>
+</section>
+
+<!-- お問い合わせフォーム -->
+<section class="sec">
+  <div class="wrap" style="max-width:1008px">
+    <p class="eyebrow">FORM</p>
+    <h2 class="h2">こちらはお問い合わせフォームです</h2>
+    <ol style="list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;font-size:14px;text-align:center"><li style="background:#1f4e8c;color:#fff;padding:10px;font-weight:700">1. 入力</li><li style="background:#e4e4e4;padding:10px">2. 確認</li><li style="background:#e4e4e4;padding:10px">3. 送信完了</li></ol>
+    <div class="row"><div class="l">お問い合わせ種別<span class="req">必須</span></div><div class="f"><label><input type="radio" name="k" checked> こちらは選択肢です</label><label><input type="radio" name="k"> こちらは選択肢です</label><label><input type="radio" name="k"> こちらは選択肢です</label></div></div>
+    <div style="background:#f4f4f4;border-radius:4px;padding:4px 24px;margin-top:12px"><p style="margin:12px 0 0;font-weight:700;font-size:14px;color:#1f4e8c">こちらは種別によって出てくる項目のまとまりです</p><div class="row" style="border-bottom:0"><div class="l">物件種別<span class="req">必須</span></div><div class="f"><select class="inp"><option>一戸建て</option><option>マンション</option><option>土地</option></select></div></div></div>
+    <div class="row"><div class="l">お名前<span class="req">必須</span></div><div class="f"><input class="inp" type="text" placeholder="春日井 太郎"></div></div>
+    <div class="row"><div class="l">電話番号<span class="req">必須</span></div><div class="f"><input class="inp" type="tel" value="090-0000" style="border:2px solid #b3261e;background:#fff5f5"><span style="font-size:13px;color:#b3261e;font-weight:700">こちらはエラーのメッセージです</span></div></div>
+    <div class="row"><div class="l">メールアドレス<span class="req">必須</span></div><div class="f"><input class="inp" type="email" value="example@mail.com" style="border:2px solid #1f4e8c"><span style="font-size:12px;color:#555">（入力中のとき）</span></div></div>
+    <div class="row"><div class="l">ご相談内容<span class="opt">任意</span></div><div class="f"><textarea class="inp" rows="5" style="padding:12px;min-height:140px" placeholder="こちらは複数行の入力欄です"></textarea><label><input type="checkbox"> こちらはチェックボックスです</label></div></div>
+    <div style="margin-top:32px;display:flex;flex-direction:column;align-items:center;gap:16px">
+      <div style="border:1px solid #d0d0d0;height:96px;width:100%;overflow:auto;padding:12px;font-size:12px;color:#444;box-sizing:border-box">こちらは個人情報の取り扱いの文章です。株式会社ファルコン（ファルコン不動産）は、お預かりした個人情報を、お問い合わせへの回答のために利用します。詳しくは<a href="#">プライバシーポリシー</a>をご覧ください。</div>
+      <label><input type="checkbox"> プライバシーポリシーに同意する</label>
+      <a href="#" class="btn btn-p btn-l" style="min-width:320px">入力内容を確認する</a>
+    </div>
+    <p style="margin:32px 0 0;font-size:13px;color:#555">※確認画面は上の「見出しが左の表」＋ボタン、送信完了の画面は「横長の囲み」で作ります。</p>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap">フッター（トップのデザインを使います）</div>
+</footer>
+
+</body>
+</html>
