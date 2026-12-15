@@ -236,8 +236,21 @@ a{color:#1f4e8c}a:hover{color:#163a69}
   </div>
 </section>
 
-<!-- 表（見出しが左） -->
+<!-- 大きな英字とキャッチ（中央ぞろえ） -->
 <section class="sec">
+  <div class="wrap">
+    <p class="eyebrow">CATCH</p>
+    <h2 class="h2">こちらは大きな英字とキャッチです（会社案内の事業内容）</h2>
+    <div style="text-align:center;padding-top:24px">
+      <p style="margin:0;font-size:56px;font-weight:700;line-height:1.2;letter-spacing:.08em">FALCON</p>
+      <p style="margin:8px 0 0;font-size:18px;color:#444">不動産の、その先へ。</p>
+    </div>
+    <p style="margin:32px 0 0;font-size:13px;color:#555">※先方からいただいた画像のとおり、セクションの見出しの下に、社名の英字とキャッチを大きく中央にそろえて入れます。この下に「CURRENT BUSINESS｜既存事業」などの小見出しと写真付きのカードが続きます。</p>
+  </div>
+</section>
+
+<!-- 表（見出しが左） -->
+<section class="sec alt">
   <div class="wrap">
     <p class="eyebrow">TABLE</p>
     <h2 class="h2">こちらは見出しが左の表です（会社概要など）</h2>
@@ -254,7 +267,7 @@ a{color:#1f4e8c}a:hover{color:#163a69}
 </section>
 
 <!-- 横長の囲み・大きいボタン -->
-<section class="sec alt">
+<section class="sec">
   <div class="wrap">
     <p class="eyebrow">BOX &amp; BUTTON</p>
     <h2 class="h2">こちらは横長の囲み（文章＋ボタン）です</h2>
@@ -276,13 +289,37 @@ a{color:#1f4e8c}a:hover{color:#163a69}
   </div>
 </section>
 
+<!-- 連絡先の案内（電話・来店） -->
+<section class="sec alt">
+  <div class="wrap">
+    <p class="eyebrow">CONTACT</p>
+    <h2 class="h2">こちらは連絡先の案内です（お問い合わせページの上部）</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px">
+      <div style="background:#fff;border:1px solid #d0d0d0;border-radius:4px;padding:24px 0 24px 28px;display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:14px;font-weight:700">お電話（通話無料）</span>
+        <span style="font-size:32px;font-weight:700;line-height:1.3;color:#1f4e8c">0120-686-232</span>
+        <span style="font-size:14px;color:#444">9:00〜19:00／火・水定休</span>
+        <span style="font-size:14px;color:#444">FAX 0568-29-5525</span>
+        <span style="font-size:14px;margin-top:8px">お電話でのご相談だけでも大歓迎です</span>
+      </div>
+      <div style="background:#fff;border:1px solid #d0d0d0;border-radius:4px;padding:24px 0 24px 28px;display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:14px;font-weight:700">ご来店</span>
+        <strong style="font-size:18px;margin-top:8px">春日井市篠木町7丁目34番地7</strong>
+        <span style="font-size:14px;color:#444">こちらは補足の文章です（駐車場のご案内など）</span>
+        <a href="#" style="font-weight:700;font-size:14px;margin-top:8px">アクセスを見る →</a>
+      </div>
+    </div>
+    <p style="margin:24px 0 0;font-size:13px;color:#555">※電話番号の見せ方は、トップのまとめの問い合わせ（お電話・メールで無料買取査定）とそろえてください。</p>
+  </div>
+</section>
+
 <!-- お問い合わせフォーム -->
 <section class="sec">
   <div class="wrap" style="max-width:1008px">
     <p class="eyebrow">FORM</p>
     <h2 class="h2">こちらはお問い合わせフォームです</h2>
     <ol style="list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;font-size:14px;text-align:center"><li style="background:#1f4e8c;color:#fff;padding:10px;font-weight:700">1. 入力</li><li style="background:#e4e4e4;padding:10px">2. 確認</li><li style="background:#e4e4e4;padding:10px">3. 送信完了</li></ol>
-    <div class="row"><div class="l">お問い合わせ種別<span class="req">必須</span></div><div class="f"><label><input type="radio" name="k" checked> こちらは選択肢です</label><label><input type="radio" name="k"> こちらは選択肢です</label><label><input type="radio" name="k"> こちらは選択肢です</label></div></div>
+    <div class="row"><div class="l">お問い合わせ種別<span class="req">必須</span></div><div class="f"><label><input type="radio" name="k" checked> こちらは選択肢です</label><label><input type="radio" name="k"> こちらは選択肢です</label><label style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px"><span><input type="radio" name="k"> こちらは入力欄の付いた選択肢です（物件番号：</span><input class="inp" type="text" aria-label="物件番号" style="width:160px;min-height:36px">）</label></div></div>
     <div style="background:#f4f4f4;border-radius:4px;padding:4px 24px;margin-top:12px"><p style="margin:12px 0 0;font-weight:700;font-size:14px;color:#1f4e8c">こちらは種別によって出てくる項目のまとまりです</p><div class="row" style="border-bottom:0"><div class="l">物件種別<span class="req">必須</span></div><div class="f"><select class="inp"><option>一戸建て</option><option>マンション</option><option>土地</option></select></div></div></div>
     <div class="row"><div class="l">お名前<span class="req">必須</span></div><div class="f"><input class="inp" type="text" placeholder="春日井 太郎"></div></div>
     <div class="row"><div class="l">電話番号<span class="req">必須</span></div><div class="f"><input class="inp" type="tel" value="090-0000" style="border:2px solid #b3261e;background:#fff5f5"><span style="font-size:13px;color:#b3261e;font-weight:700">こちらはエラーのメッセージです</span></div></div>
@@ -293,7 +330,9 @@ a{color:#1f4e8c}a:hover{color:#163a69}
       <label><input type="checkbox"> プライバシーポリシーに同意する</label>
       <a href="#" class="btn btn-p btn-l" style="min-width:320px">入力内容を確認する</a>
     </div>
-    <p style="margin:32px 0 0;font-size:13px;color:#555">※確認画面は上の「見出しが左の表」＋ボタン、送信完了の画面は「横長の囲み」で作ります。</p>
+    <h3 style="font-size:20px;margin:56px 0 16px">こちらは確認画面のボタンです</h3>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px"><a href="#" class="btn btn-o btn-l">← 入力画面に戻る</a><a href="#" class="btn btn-p btn-l" style="min-width:320px">この内容で送信する</a></div>
+    <p style="margin:32px 0 0;font-size:13px;color:#555">※確認画面は上の「見出しが左の表」＋このボタン、送信完了の画面は「横長の囲み」で作ります。</p>
   </div>
 </section>
 
